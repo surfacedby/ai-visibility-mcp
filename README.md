@@ -1,16 +1,16 @@
 # ai-visibility-mcp
 
-Find out what AI assistants understand about a business, and whether their answers recommend it. Free and hosted, with no account or API key.
+Find gaps in public business information, compare competitors and check supplied AI answers against website evidence. Free and hosted, with no account or API key.
 
 Connect it to Claude, Cursor, VS Code or any MCP client, ask for an AI visibility audit of your website, and your assistant works through a complete, ordered audit:
 
 - **Plan the audit.** A step-by-step checklist: read the site, check crawler access, build the buyer questions, find the real competitors and the third-party sources AI leans on, weigh the evidence, then deliver prioritized, evidence-linked fixes.
-- **Audit website pages the way AI reads them.** Products, prices, policies, comparison tables and the structured business data in the page code, from up to five pages at once, plus each page's readiness findings (JavaScript-only rendering, noindex, canonical, schema, answer structure, sources, date and author) with the documentation behind each one.
+- **Inspect the evidence on website pages.** Products, prices, policies, comparison tables and structured business data, from up to five public pages at once. Extraction does not run JavaScript. Technical observations are supporting evidence, not automatically problems for the business.
 - **Check AI crawler access.** Which AI crawlers your robots.txt allows, restricts or blocks, what that means for ChatGPT, Perplexity, Gemini, Claude and Google AI Mode, whether a security challenge answers ordinary requests, and the exact fix.
-- **Check whether an AI answer cites or names you.** Paste an answer from any assistant. See whether it cites your site, only names you, or leaves you out, what kind of source each citation is, and the likely reason when you are not cited.
+- **Check whether a supplied AI answer cites or names you.** See the business mentions and linked citations present in that text, and the type of each linked source. Copying an answer can lose links. The tool cannot explain why a model included or omitted a business; factual verification requires separate page evidence.
 - **See where AI platforms get their answers.** The mix of sources each AI platform cites and recent shifts, from SurfacedBy's published [AI Search Index](https://surfacedby.com/ai-search-index), with links to the research behind each finding.
 
-Your assistant does the thinking and SurfacedBy supplies the evidence, so every recommendation links back to a page or published source you can check.
+Your assistant develops recommendations from SurfacedBy's page evidence and published research. The connector does not query AI models, measure live brand rankings or independently test whether AI recommends a business. Published AI Search Index figures are pooled across brands, not measurements of the website being audited.
 
 ```
 https://api.surfacedby.com/api/v1/mcp/public/
@@ -144,7 +144,7 @@ Read-only, idempotent, fetches the open web.
 |---|---|---|
 | `domain` | string | A domain or any URL on the site. |
 
-Returns access for each AI crawler (allowed, restricted or blocked, with the robots.txt rule responsible), split by purpose: training crawlers, whose blocks cost no citations, and search-index and retrieval crawlers, whose blocks do. Adds a row per AI platform with the search index it reads and where to submit pages, whether a security challenge answered an ordinary request, homepage noindex, llms.txt and Content-Signal, and copy-ready fixes. It reads the site's public files and one ordinary request, never impersonates a crawler, and cannot see firewall rules keyed to crawlers' own IP addresses.
+Returns access for each AI crawler (allowed, restricted or blocked, with the robots.txt rule responsible), split by purpose: model training, search indexing and retrieval. Training permission is distinct from search access; permitting a crawler does not guarantee indexing, citations or recommendations. Adds a row per AI platform with its search dependencies and submission options, whether a security challenge answered an ordinary request, homepage noindex, llms.txt and Content-Signal, and copy-ready fixes. It reads the site's public files and one ordinary request, never impersonates a crawler, and cannot see firewall rules keyed to crawlers' own IP addresses.
 
 Read-only, idempotent, fetches the open web (about three requests).
 
@@ -159,7 +159,7 @@ Read-only, idempotent, fetches the open web (about three requests).
 | `platform` | string, optional | `chatgpt`, `perplexity`, `gemini`, `claude`, `ai_mode`, `grok`, `deepseek` or `other`. |
 | `competitor_domains` | array of strings, optional | Up to 10 competitor domains, so their pages are labelled as competitors. |
 
-Returns the brand's presence in that one answer (`cited`, `named` or `not_observed`), every visible citation with its source type (review site, best-of list, forum, competitor, your site and others), which source types dominate, and, when the business is not cited, the likely reason and fix. Google and Gemini redirect links are read to the pages they point to.
+Returns the brand's presence in that supplied answer (`cited`, `named` or `not_observed`), detected linked citations with their source types (review site, best-of list, forum, competitor, your site and others), and the observed source mix. It does not establish factual accuracy, infer why a model selected sources or measure visibility beyond that answer. Supported Google and Gemini redirect links are resolved within the request budget; unresolved destinations remain unknown.
 
 Read-only, idempotent. Makes no network request unless the answer cites through a Google or Gemini redirect link.
 
@@ -188,7 +188,7 @@ Pages that need JavaScript, a login or a bot challenge to load are reported as u
 
 ## Limits and fair use
 
-- Up to 5 URLs per inspection call. A full audit typically uses about 50 requests across the sites it reads; pages already read in the last 24 hours cost nothing.
+- Up to 5 URLs per inspection call. Request use depends on the pages, redirects and crawler checks needed; cached page snapshots reduce repeat fetching.
 - The server is shared and free, with daily and monthly request budgets and a daily cap per destination website. When a budget is used up, the tools return a clear error until it resets.
 - Fetches use the user agent `SurfacedByEvidence/1.0 (+https://surfacedby.com/tools/chatgpt-ai-visibility)`, respect robots.txt rules for it, and follow only validated public redirects.
 
