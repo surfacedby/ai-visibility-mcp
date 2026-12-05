@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "surfacedby-ai-visibility": {
+      "type": "http",
+      "url": "https://api.surfacedby.com/api/v1/mcp/public/"
+    }
+  }
+}

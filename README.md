@@ -2,7 +2,7 @@
 
 Find gaps in public business information, compare competitors and check supplied AI answers against website evidence. Free and hosted, with no account or API key.
 
-Connect it to Claude, Cursor, VS Code or any MCP client, ask for an AI visibility audit of your website, and your assistant works through a complete, ordered audit:
+Connect it to Claude, Cursor, Grok, Perplexity, VS Code or any MCP client, ask for an AI visibility audit of your website, and your assistant works through a complete, ordered audit:
 
 - **Plan the audit.** A step-by-step checklist: read the site, check crawler access, build the buyer questions, find the real competitors and the third-party sources AI leans on, weigh the evidence, then deliver prioritized, evidence-linked fixes.
 - **Inspect the evidence on website pages.** Products, prices, policies, comparison tables and structured business data, from up to five public pages at once. Extraction does not run JavaScript. Technical observations are supporting evidence, not automatically problems for the business.
@@ -16,7 +16,7 @@ Your assistant develops recommendations from SurfacedBy's page evidence and publ
 https://api.surfacedby.com/api/v1/mcp/public/
 ```
 
-Transport: Streamable HTTP. Authentication: none.
+Transport: Streamable HTTP. Authentication: none. The same tools are also available as [plain HTTP routes](#plain-http).
 
 ## Install
 
@@ -32,9 +32,9 @@ Go to Customize > Connectors, click **+ Add**, then **Add custom connector**. Na
 
 On Team and Enterprise plans an Owner adds it under Organization settings > Connectors first. The Free plan allows one custom connector.
 
-### Cursor
+### Cursor and Grok
 
-Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+This repository is a plugin: it bundles the connector and the audit method as a skill. Install it from the plugin marketplace once it is listed, or add the connector yourself in `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 
 ```json
 {
@@ -45,6 +45,10 @@ Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
   }
 }
 ```
+
+### Perplexity
+
+Upload a ZIP of this repository as a custom plugin, or add a custom connector with the URL above and authentication set to **None**.
 
 ### VS Code
 
@@ -78,7 +82,7 @@ Any client that supports remote Streamable HTTP servers can connect with the URL
 
 ### ChatGPT
 
-A ChatGPT app built on this server is in review. Status and details: [surfacedby.com/tools/chatgpt-ai-visibility](https://surfacedby.com/tools/chatgpt-ai-visibility).
+A ChatGPT app built on this server is in review. Status and details: [https://surfacedby.com/tools/chatgpt-ai-visibility](https://surfacedby.com/tools/chatgpt-ai-visibility).
 
 ## Try it
 
@@ -114,71 +118,87 @@ and what is missing or unclear?
 
 ## Tools
 
-All tools are read-only, free, and need no account.
+All tools are read-only, free, and need no account. Each one is also a plain HTTP route.
 
 ### `surfacedby_plan_ai_visibility_audit`
+
+**Plan an AI visibility audit.** The step-by-step checklist for an AI visibility audit of a business website: each step, the tools to use, what a good result looks like, the rules to follow, the SurfacedBy research that applies to the goal, and how many requests remain. Makes no request to the website.
 
 | Input | Type | Notes |
 |---|---|---|
 | `business_url` | string | The business website. Bare domains are accepted. |
-| `goal` | string, optional | `full_audit` (default), `compare_competitors`, `check_answers` or `fix_crawler_access`. |
+| `goal` | string, optional | The audit goal; a full audit when omitted. One of: `full_audit`, `compare_competitors`, `check_answers`, `fix_crawler_access`. |
 | `market` | string, optional | Country, region or city the business serves. |
 | `language` | string, optional | Language of the business and its buyers. |
 | `competitors` | array of strings, optional | Up to 5 competitors the user already knows. |
 
-Returns the ordered checklist for that goal, the tools for each step, the quality bar for the result, the rules to follow, the published research findings that apply, and the remaining request budget. Makes no request to the website.
+REST: `GET https://api.surfacedby.com/api/v1/public/audit/plan`
 
 ### `surfacedby_inspect_page_evidence`
+
+**Inspect website facts and buyer information.** Read up to five public pages, without running JavaScript, and return their sections, tables, links and structured data, each with its source, to check buyer information, compare offers and confirm claims. Also lists technical notes, structured data that repeats across pages, and how many requests remain. Technical notes are observations, not automatically problems for the business. Pages that could only be read in part, or not at all, are marked. Runs no AI queries and does not check AI visibility.
 
 | Input | Type | Notes |
 |---|---|---|
 | `urls` | array of strings | 1 to 5 public HTTP(S) URLs. Bare domains are accepted. |
 
-Returns, per URL, the readable content an AI system can extract: title, description, headings, sections, tables, internal and external links and declared structured data, plus the page type, source type and readiness findings, or a clear reason the page was unavailable (crawler access restricted by robots.txt, a bot challenge, an unsupported format, an error). When several pages from the same site are inspected together, it also lists business facts their structured data states differently. Each result carries the remaining request budget and the next step of the audit.
-
-Read-only, idempotent, fetches the open web.
+REST: `GET https://api.surfacedby.com/api/v1/public/audit/page-evidence`
 
 ### `surfacedby_check_ai_crawler_access`
+
+**Check AI crawler access.** Check which AI crawlers a site allows, limits or blocks in robots.txt, what that means for each AI platform and the search index it uses, where to submit pages, whether a security check blocks an ordinary visit, homepage noindex, llms.txt and Content-Signal, with fixes ready to copy. Reads the site's public files and makes one ordinary page request, so firewall rules aimed at crawlers' own IP addresses do not show up here.
 
 | Input | Type | Notes |
 |---|---|---|
 | `domain` | string | A domain or any URL on the site. |
 
-Returns access for each AI crawler (allowed, restricted or blocked, with the robots.txt rule responsible), split by purpose: model training, search indexing and retrieval. Training permission is distinct from search access; permitting a crawler does not guarantee indexing, citations or recommendations. Adds a row per AI platform with its search dependencies and submission options, whether a security challenge answered an ordinary request, homepage noindex, llms.txt and Content-Signal, and copy-ready fixes. It reads the site's public files and one ordinary request, never impersonates a crawler, and cannot see firewall rules keyed to crawlers' own IP addresses.
-
-Read-only, idempotent, fetches the open web (about three requests).
+REST: `GET https://api.surfacedby.com/api/v1/public/audit/ai-crawler-access`
 
 ### `surfacedby_analyze_answer_evidence`
 
+**Check whether an AI answer cites or names you.** Check an AI answer the user pastes in: which businesses it names and which sources it links. Sorts the linked sources by type and follows Google and Gemini redirect links where supported, within the request limit. The result describes this one answer only, not whether it is accurate or how visible a business is in general, and copying an answer can drop its links. Factual verification requires separate source evidence; this tool analyzes the supplied answer. Runs no AI queries and cannot tell why a model included or left out a business.
+
 | Input | Type | Notes |
 |---|---|---|
-| `answer` | string | The AI answer text, up to 64,000 characters. Markdown links are read. |
-| `business_url` | string | The business website to look for. |
+| `answer` | string | The AI answer text. Markdown links are read. The whole request is limited to 64 KB, about 60,000 characters of plain text. |
 | `brand_name` | string, optional | Helps detect mentions where the name differs from the domain. |
-| `language` | string, optional | Language of the answer. |
-| `platform` | string, optional | `chatgpt`, `perplexity`, `gemini`, `claude`, `ai_mode`, `grok`, `deepseek` or `other`. |
+| `business_url` | string | The business website to look for. Bare domains are accepted. |
 | `competitor_domains` | array of strings, optional | Up to 10 competitor domains, so their pages are labelled as competitors. |
+| `language` | string, optional | Language of the answer. |
+| `platform` | string, optional | The AI platform that wrote the answer. One of: `chatgpt`, `perplexity`, `gemini`, `claude`, `ai_mode`, `grok`, `deepseek`, `other`. |
 
-Returns the brand's presence in that supplied answer (`cited`, `named` or `not_observed`), detected linked citations with their source types (review site, best-of list, forum, competitor, your site and others), and the observed source mix. It does not establish factual accuracy, infer why a model selected sources or measure visibility beyond that answer. Supported Google and Gemini redirect links are resolved within the request budget; unresolved destinations remain unknown.
-
-Read-only, idempotent. Makes no network request unless the answer cites through a Google or Gemini redirect link.
+REST: `POST https://api.surfacedby.com/api/v1/public/audit/answer-check`
 
 ### `surfacedby_get_ai_source_landscape`
 
+**See where AI platforms get their answers.** For each AI platform, the mix of source types it cites, recent changes in which sources it cites, and how its answers cite, from SurfacedBy's published AI Search Index, with the data date, the public page and related research with links. Figures are pooled across many brands: they describe each platform, not any one business.
+
 | Input | Type | Notes |
 |---|---|---|
-| `platform` | string, optional | Limit the result to one AI platform: `chatgpt`, `perplexity`, `gemini`, `claude`, `ai_mode`, `grok` or `deepseek`. When the index has no figures for that platform yet, the result says so and lists the platforms it does cover. |
-| `topic` | string, optional | Select research findings on one topic, such as `reddit`, `crawlers` or `competitors`. |
+| `platform` | string, optional | Limit the result to one AI platform. One of: `chatgpt`, `perplexity`, `gemini`, `claude`, `ai_mode`, `grok`, `deepseek`. |
+| `topic` | string, optional | Select research findings on one topic. One of: `crawlers`, `robots`, `firewall`, `cloudflare`, `retrieval`, `training`, `indexes`, `competitors`, `sources`, `reddit`, `youtube`, `schema`, `llms_txt`, `variance`, `measurement`, `chatgpt`, `perplexity`, `gemini`, `claude`, `ai_mode`, `grok`. |
 
-Returns, per AI platform, the share of citations by source category, recent shifts in specific sources and how its answers cite, from SurfacedBy's published AI Search Index, with the data date and a link to the public page, plus research findings with their samples, dates and post links. These are pooled rates across many brands, not measurements of any one business.
-
-Read-only, idempotent.
+REST: `GET https://api.surfacedby.com/api/v1/public/audit/ai-source-landscape`
 
 ## Prompts and resources
 
 Clients that show MCP prompts get four ready-made commands: **Full AI visibility audit**, **Compare me with competitors**, **Check how AI answers describe us** and **Fix my AI crawler access**. Each takes the business URL and optional competitors and market.
 
 Two resources are available to clients that read them: `surfacedby://method/ai-visibility-audit` (the full audit method) and `surfacedby://research/findings` (the published research findings, each with its sample, date and link).
+
+## Plain HTTP
+
+Every tool is also a route on `https://api.surfacedby.com`, for apps and catalogs that call web APIs instead of MCP. No key, no account. GET routes take the inputs above as query parameters; repeat a parameter to pass a list, for example `?urls=https://example.com/&urls=https://example.com/pricing`. The answer check takes a JSON body because answers can be long.
+
+| Route | Same as |
+|---|---|
+| `GET /api/v1/public/audit/ai-crawler-access` | `surfacedby_check_ai_crawler_access` |
+| `GET /api/v1/public/audit/ai-source-landscape` | `surfacedby_get_ai_source_landscape` |
+| `POST /api/v1/public/audit/answer-check` | `surfacedby_analyze_answer_evidence` |
+| `GET /api/v1/public/audit/page-evidence` | `surfacedby_inspect_page_evidence` |
+| `GET /api/v1/public/audit/plan` | `surfacedby_plan_ai_visibility_audit` |
+
+Results are the same JSON the tools return. A page we could not read comes back in the result with the reason, such as a robots.txt rule, not as an error. Errors are JSON too, such as `{"error": "invalid_public_url", "retryable": false}`: `422` for an input we cannot use, `429` with `Retry-After` when the shared daily allowance is used up or one address calls too often, `503` when the service is briefly unavailable. The full description is in [openapi.json](openapi.json).
 
 ## Track it over time
 
@@ -189,24 +209,24 @@ Pages that need JavaScript, a login or a bot challenge to load are reported as u
 ## Limits and fair use
 
 - Up to 5 URLs per inspection call. Request use depends on the pages, redirects and crawler checks needed; cached page snapshots reduce repeat fetching.
-- The server is shared and free, with daily and monthly request budgets and a daily cap per destination website. When a budget is used up, the tools return a clear error until it resets.
+- The server is shared and free, with daily and monthly request budgets and a daily cap per destination website. When a budget is used up, the tools return a clear error until it resets. The plain HTTP routes also limit how often one address can call them.
 - Fetches use the user agent `SurfacedByEvidence/1.0 (+https://surfacedby.com/tools/chatgpt-ai-visibility)`, respect robots.txt rules for it, and follow only validated public redirects.
 
 ## Privacy
 
 Page snapshots are cached for up to 24 hours so repeat checks are fast, then deleted. Answers you submit are analyzed in the request and not stored. Usage is recorded as daily totals, plus a hashed per-site count that resets every day to stop one website being hit too often. No prompts, answers or user identifiers are kept. Calls are never linked to SurfacedBy accounts or website visitors.
 
-Privacy policy: [surfacedby.com/privacy](https://surfacedby.com/privacy). Terms: [surfacedby.com/terms](https://surfacedby.com/terms).
+Privacy policy: [https://surfacedby.com/privacy](https://surfacedby.com/privacy). Terms: [https://surfacedby.com/terms](https://surfacedby.com/terms).
 
 ## Support
 
-Open an issue in this repository or contact us at [surfacedby.com/contact](https://surfacedby.com/contact).
+Open an issue in this repository or contact us at [https://surfacedby.com/contact](https://surfacedby.com/contact).
 
 ## About
 
 Built by [Ali Khallad](https://github.com/bomsn) at [SurfacedBy](https://surfacedby.com), which tracks how AI platforms mention, cite and recommend brands.
 
-This repository holds the documentation and registry metadata for the hosted server. The server itself runs as part of the SurfacedBy platform.
+This repository holds the documentation, plugin files and registry metadata for the hosted server, at [https://github.com/surfacedby/ai-visibility-mcp](https://github.com/surfacedby/ai-visibility-mcp). The server itself runs as part of the SurfacedBy platform.
 
 ## License
 

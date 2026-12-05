@@ -1,0 +1,2617 @@
+{
+  "components": {
+    "schemas": {
+      "AccessFixes": {
+        "additionalProperties": false,
+        "properties": {
+          "firewall": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Firewall",
+            "type": "array"
+          },
+          "indexing": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Indexing",
+            "type": "array"
+          },
+          "review_rules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Review Rules",
+            "type": "array"
+          },
+          "robots_txt": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Robots Txt",
+            "type": "array"
+          }
+        },
+        "title": "AccessFixes",
+        "type": "object"
+      },
+      "AnswerInput": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "description": "The AI answer text. Markdown links are read. The whole request is limited to 64 KB, about 60,000 characters of plain text.",
+            "maxLength": 64000,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "brand_name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Helps detect mentions where the name differs from the domain.",
+            "title": "Brand Name"
+          },
+          "business_url": {
+            "description": "The business website to look for. Bare domains are accepted.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Business Url",
+            "type": "string"
+          },
+          "competitor_domains": {
+            "description": "Up to 10 competitor domains, so their pages are labelled as competitors.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Competitor Domains",
+            "type": "array"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Language of the answer.",
+            "title": "Language"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "enum": [
+                  "chatgpt",
+                  "perplexity",
+                  "gemini",
+                  "claude",
+                  "ai_mode",
+                  "grok",
+                  "deepseek",
+                  "other"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The AI platform that wrote the answer.",
+            "title": "Platform"
+          }
+        },
+        "required": [
+          "answer",
+          "business_url"
+        ],
+        "title": "AnswerInput",
+        "type": "object"
+      },
+      "AnswerMechanics": {
+        "additionalProperties": false,
+        "properties": {
+          "answers_citing_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers Citing Percent"
+          },
+          "citations_per_answer": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citations Per Answer"
+          },
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "web_search_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Web Search Percent"
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "title": "AnswerMechanics",
+        "type": "object"
+      },
+      "AnswerResult": {
+        "additionalProperties": false,
+        "properties": {
+          "answer_sha256": {
+            "title": "Answer Sha256",
+            "type": "string"
+          },
+          "brand_name_ambiguous": {
+            "title": "Brand Name Ambiguous",
+            "type": "boolean"
+          },
+          "business_citations": {
+            "items": {
+              "$ref": "#/components/schemas/LinkEvidence"
+            },
+            "title": "Business Citations",
+            "type": "array"
+          },
+          "cited_sources": {
+            "items": {
+              "$ref": "#/components/schemas/CitedSource"
+            },
+            "title": "Cited Sources",
+            "type": "array"
+          },
+          "evidence_kind": {
+            "const": "supplied_answer_observation",
+            "default": "supplied_answer_observation",
+            "title": "Evidence Kind",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "matched_terms": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Matched Terms",
+            "type": "array"
+          },
+          "next_steps": {
+            "items": {
+              "$ref": "#/components/schemas/NextStep"
+            },
+            "title": "Next Steps",
+            "type": "array"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform"
+          },
+          "presence": {
+            "enum": [
+              "cited",
+              "named",
+              "not_observed"
+            ],
+            "title": "Presence",
+            "type": "string"
+          },
+          "source_concentration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceConcentration"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visible_citations": {
+            "items": {
+              "$ref": "#/components/schemas/LinkEvidence"
+            },
+            "title": "Visible Citations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "presence",
+          "brand_name_ambiguous",
+          "matched_terms",
+          "visible_citations",
+          "business_citations",
+          "answer_sha256"
+        ],
+        "title": "AnswerResult",
+        "type": "object"
+      },
+      "AuditPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "budget": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Budget"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "business_url": {
+            "title": "Business Url",
+            "type": "string"
+          },
+          "evidence_kind": {
+            "const": "ai_visibility_audit_plan",
+            "default": "ai_visibility_audit_plan",
+            "title": "Evidence Kind",
+            "type": "string"
+          },
+          "goal": {
+            "enum": [
+              "full_audit",
+              "compare_competitors",
+              "check_answers",
+              "fix_crawler_access"
+            ],
+            "title": "Goal",
+            "type": "string"
+          },
+          "goal_description": {
+            "title": "Goal Description",
+            "type": "string"
+          },
+          "goal_label": {
+            "title": "Goal Label",
+            "type": "string"
+          },
+          "guardrails": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Guardrails",
+            "type": "array"
+          },
+          "interpreting_results": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Interpreting Results",
+            "type": "array"
+          },
+          "known_competitors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Known Competitors",
+            "type": "array"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "market": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Market"
+          },
+          "method_version": {
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality_bar": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Quality Bar",
+            "type": "array"
+          },
+          "research_findings": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchFinding"
+            },
+            "title": "Research Findings",
+            "type": "array"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/PlanStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "tracking": {
+            "$ref": "#/components/schemas/TrackingLink"
+          },
+          "workflow_rule": {
+            "title": "Workflow Rule",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method_version",
+          "goal",
+          "goal_label",
+          "goal_description",
+          "business_url",
+          "workflow_rule",
+          "steps",
+          "interpreting_results",
+          "quality_bar",
+          "guardrails",
+          "research_findings",
+          "tracking"
+        ],
+        "title": "AuditPlan",
+        "type": "object"
+      },
+      "Budget": {
+        "additionalProperties": false,
+        "description": "Remaining shared outbound allowance, so a model can plan its next calls.\nCached evidence costs nothing; every fresh request counts, including\nrobots.txt reads and redirects.",
+        "properties": {
+          "daily_remaining": {
+            "title": "Daily Remaining",
+            "type": "integer"
+          },
+          "monthly_remaining": {
+            "title": "Monthly Remaining",
+            "type": "integer"
+          },
+          "per_site_daily_limit": {
+            "title": "Per Site Daily Limit",
+            "type": "integer"
+          },
+          "sites_remaining_today": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Sites Remaining Today",
+            "type": "object"
+          }
+        },
+        "required": [
+          "daily_remaining",
+          "monthly_remaining",
+          "per_site_daily_limit"
+        ],
+        "title": "Budget",
+        "type": "object"
+      },
+      "CitedSource": {
+        "additionalProperties": false,
+        "description": "One link an answer cites, classified by what kind of source it is.",
+        "properties": {
+          "destination": {
+            "title": "Destination",
+            "type": "string"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "owner": {
+            "enum": [
+              "business",
+              "competitor",
+              "third_party"
+            ],
+            "title": "Owner",
+            "type": "string"
+          },
+          "redirect": {
+            "anyOf": [
+              {
+                "enum": [
+                  "resolved",
+                  "unresolved"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Redirect"
+          },
+          "source_type": {
+            "title": "Source Type",
+            "type": "string"
+          },
+          "source_type_label": {
+            "title": "Source Type Label",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "destination",
+          "domain",
+          "source_type",
+          "source_type_label",
+          "owner"
+        ],
+        "title": "CitedSource",
+        "type": "object"
+      },
+      "ContentSignal": {
+        "additionalProperties": false,
+        "properties": {
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "state": {
+            "enum": [
+              "declared",
+              "warning",
+              "not_declared",
+              "unknown"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "ContentSignal",
+        "type": "object"
+      },
+      "CrawlerAccess": {
+        "additionalProperties": false,
+        "properties": {
+          "access": {
+            "enum": [
+              "allowed",
+              "restricted",
+              "blocked",
+              "unknown"
+            ],
+            "title": "Access",
+            "type": "string"
+          },
+          "affects_citations": {
+            "title": "Affects Citations",
+            "type": "boolean"
+          },
+          "company": {
+            "title": "Company",
+            "type": "string"
+          },
+          "crawler": {
+            "title": "Crawler",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "retrieval",
+              "search_indexing",
+              "training"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "purpose_label": {
+            "title": "Purpose Label",
+            "type": "string"
+          },
+          "rules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rules",
+            "type": "array"
+          }
+        },
+        "required": [
+          "crawler",
+          "company",
+          "purpose",
+          "purpose_label",
+          "affects_citations",
+          "access"
+        ],
+        "title": "CrawlerAccess",
+        "type": "object"
+      },
+      "CrawlerAccessResult": {
+        "additionalProperties": false,
+        "properties": {
+          "budget": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Budget"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "citation_crawlers_blocked": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Citation Crawlers Blocked",
+            "type": "array"
+          },
+          "content_signal": {
+            "$ref": "#/components/schemas/ContentSignal"
+          },
+          "crawlers": {
+            "items": {
+              "$ref": "#/components/schemas/CrawlerAccess"
+            },
+            "title": "Crawlers",
+            "type": "array"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "evidence_kind": {
+            "const": "public_crawler_access_check",
+            "default": "public_crawler_access_check",
+            "title": "Evidence Kind",
+            "type": "string"
+          },
+          "evidence_provider": {
+            "const": "SurfacedBy",
+            "default": "SurfacedBy",
+            "title": "Evidence Provider",
+            "type": "string"
+          },
+          "fixes": {
+            "$ref": "#/components/schemas/AccessFixes"
+          },
+          "homepage": {
+            "$ref": "#/components/schemas/HomepageCheck"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "llms_txt": {
+            "$ref": "#/components/schemas/LlmsTxtCheck"
+          },
+          "next_steps": {
+            "items": {
+              "$ref": "#/components/schemas/NextStep"
+            },
+            "title": "Next Steps",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "platforms": {
+            "items": {
+              "$ref": "#/components/schemas/PlatformAccess"
+            },
+            "title": "Platforms",
+            "type": "array"
+          },
+          "robots_txt": {
+            "$ref": "#/components/schemas/RobotsFile"
+          }
+        },
+        "required": [
+          "domain",
+          "observed_at",
+          "robots_txt",
+          "crawlers",
+          "platforms",
+          "homepage",
+          "llms_txt",
+          "content_signal",
+          "fixes"
+        ],
+        "title": "CrawlerAccessResult",
+        "type": "object"
+      },
+      "DeclarationComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "entity_name": {
+            "title": "Entity Name",
+            "type": "string"
+          },
+          "entity_type": {
+            "title": "Entity Type",
+            "type": "string"
+          },
+          "interpretation": {
+            "const": "publisher_declarations_require_context",
+            "default": "publisher_declarations_require_context",
+            "title": "Interpretation",
+            "type": "string"
+          },
+          "matching_basis": {
+            "enum": [
+              "declared_id",
+              "same_host_type_name"
+            ],
+            "title": "Matching Basis",
+            "type": "string"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/DeclarationObservation"
+            },
+            "title": "Observations",
+            "type": "array"
+          },
+          "property": {
+            "title": "Property",
+            "type": "string"
+          },
+          "values_differ": {
+            "title": "Values Differ",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entity_name",
+          "entity_type",
+          "property",
+          "observations",
+          "values_differ",
+          "matching_basis"
+        ],
+        "title": "DeclarationComparison",
+        "type": "object"
+      },
+      "DeclarationObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "content_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Sha256"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "page_url": {
+            "title": "Page Url",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "page_url",
+          "content_sha256",
+          "locator",
+          "value"
+        ],
+        "title": "DeclarationObservation",
+        "type": "object"
+      },
+      "DeclarationReview": {
+        "additionalProperties": false,
+        "properties": {
+          "comparisons": {
+            "items": {
+              "$ref": "#/components/schemas/DeclarationComparison"
+            },
+            "title": "Comparisons",
+            "type": "array"
+          },
+          "truncated": {
+            "default": false,
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "title": "DeclarationReview",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "retryable": {
+            "default": false,
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "HomepageCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "boolean"
+          },
+          "header_noindex": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Header Noindex"
+          },
+          "meta_noindex": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meta Noindex"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "response": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response"
+          },
+          "security_layer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Layer"
+          },
+          "status_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Code"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "checked"
+        ],
+        "title": "HomepageCheck",
+        "type": "object"
+      },
+      "InspectionResult": {
+        "additionalProperties": false,
+        "properties": {
+          "budget": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Budget"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "declaration_review": {
+            "$ref": "#/components/schemas/DeclarationReview"
+          },
+          "evidence_kind": {
+            "const": "public_page_inspection",
+            "default": "public_page_inspection",
+            "title": "Evidence Kind",
+            "type": "string"
+          },
+          "evidence_provider": {
+            "const": "SurfacedBy",
+            "default": "SurfacedBy",
+            "title": "Evidence Provider",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "next_steps": {
+            "items": {
+              "$ref": "#/components/schemas/NextStep"
+            },
+            "title": "Next Steps",
+            "type": "array"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/PageEvidence"
+            },
+            "title": "Pages",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "pages"
+        ],
+        "title": "InspectionResult",
+        "type": "object"
+      },
+      "LandscapeResult": {
+        "additionalProperties": false,
+        "properties": {
+          "corpus_answers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corpus Answers"
+          },
+          "corpus_citations": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corpus Citations"
+          },
+          "data_through": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Through"
+          },
+          "evidence_kind": {
+            "const": "published_ai_source_landscape",
+            "default": "published_ai_source_landscape",
+            "title": "Evidence Kind",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "next_steps": {
+            "items": {
+              "$ref": "#/components/schemas/NextStep"
+            },
+            "title": "Next Steps",
+            "type": "array"
+          },
+          "platforms": {
+            "items": {
+              "$ref": "#/components/schemas/PlatformLandscape"
+            },
+            "title": "Platforms",
+            "type": "array"
+          },
+          "research_findings": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchFinding"
+            },
+            "title": "Research Findings",
+            "type": "array"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "platform_not_covered",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "window_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window Days"
+          }
+        },
+        "required": [
+          "status",
+          "source_url"
+        ],
+        "title": "LandscapeResult",
+        "type": "object"
+      },
+      "LinkEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "label"
+        ],
+        "title": "LinkEvidence",
+        "type": "object"
+      },
+      "LlmsTxtCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "follows_proposal_shape": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follows Proposal Shape"
+          },
+          "state": {
+            "enum": [
+              "found",
+              "not_found",
+              "blocked",
+              "unavailable",
+              "not_checked"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "state"
+        ],
+        "title": "LlmsTxtCheck",
+        "type": "object"
+      },
+      "NextStep": {
+        "additionalProperties": false,
+        "description": "A deterministic pointer to the audit step this result supports next.",
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "step": {
+            "title": "Step",
+            "type": "string"
+          },
+          "tool": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool"
+          }
+        },
+        "required": [
+          "step",
+          "action"
+        ],
+        "title": "NextStep",
+        "type": "object"
+      },
+      "PageEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "content_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Sha256"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "downloaded_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Downloaded Bytes"
+          },
+          "external_links": {
+            "items": {
+              "$ref": "#/components/schemas/LinkEvidence"
+            },
+            "title": "External Links",
+            "type": "array"
+          },
+          "extraction_version": {
+            "default": "6",
+            "title": "Extraction Version",
+            "type": "string"
+          },
+          "final_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Url"
+          },
+          "headings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headings",
+            "type": "array"
+          },
+          "internal_links": {
+            "items": {
+              "$ref": "#/components/schemas/LinkEvidence"
+            },
+            "title": "Internal Links",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "page_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Type"
+          },
+          "readiness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PageReadiness"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "representation": {
+            "default": "static_html",
+            "title": "Representation",
+            "type": "string"
+          },
+          "requested_url": {
+            "title": "Requested Url",
+            "type": "string"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/PageSection"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "source_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Type"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "structured_entities": {
+            "items": {
+              "$ref": "#/components/schemas/StructuredEntity"
+            },
+            "title": "Structured Entities",
+            "type": "array"
+          },
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/PageTable"
+            },
+            "title": "Tables",
+            "type": "array"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "requested_url",
+          "status"
+        ],
+        "title": "PageEvidence",
+        "type": "object"
+      },
+      "PageReadiness": {
+        "additionalProperties": false,
+        "description": "How a non-JavaScript reader receives the page, from the readiness rules.",
+        "properties": {
+          "canonical_points_elsewhere": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canonical Points Elsewhere"
+          },
+          "canonical_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canonical Url"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/ReadinessFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "indexing": {
+            "enum": [
+              "indexable",
+              "noindex",
+              "unknown"
+            ],
+            "title": "Indexing",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "minor_findings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Minor Findings",
+            "type": "array"
+          },
+          "rendering": {
+            "enum": [
+              "readable",
+              "shell",
+              "unknown"
+            ],
+            "title": "Rendering",
+            "type": "string"
+          },
+          "schema_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Schema Types",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rendering",
+          "indexing"
+        ],
+        "title": "PageReadiness",
+        "type": "object"
+      },
+      "PageSection": {
+        "additionalProperties": false,
+        "properties": {
+          "heading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "region": {
+            "enum": [
+              "main",
+              "article",
+              "body",
+              "document"
+            ],
+            "title": "Region",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "truncated": {
+            "default": false,
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "locator",
+          "region",
+          "text"
+        ],
+        "title": "PageSection",
+        "type": "object"
+      },
+      "PageTable": {
+        "additionalProperties": false,
+        "properties": {
+          "heading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "truncated": {
+            "default": false,
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "locator",
+          "rows"
+        ],
+        "title": "PageTable",
+        "type": "object"
+      },
+      "PlanStep": {
+        "additionalProperties": false,
+        "properties": {
+          "done_when": {
+            "title": "Done When",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "instructions": {
+            "title": "Instructions",
+            "type": "string"
+          },
+          "order": {
+            "title": "Order",
+            "type": "integer"
+          },
+          "skip_when": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skip When"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "tools": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tools",
+            "type": "array"
+          }
+        },
+        "required": [
+          "order",
+          "id",
+          "title",
+          "instructions",
+          "tools",
+          "done_when"
+        ],
+        "title": "PlanStep",
+        "type": "object"
+      },
+      "PlatformAccess": {
+        "additionalProperties": false,
+        "description": "Access to the index the platform mainly answers from, which is the\nplatform's main discovery lever, plus any secondary indexes.",
+        "properties": {
+          "access": {
+            "enum": [
+              "allowed",
+              "restricted",
+              "blocked",
+              "unknown"
+            ],
+            "title": "Access",
+            "type": "string"
+          },
+          "crawlers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Crawlers",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "platform": {
+            "title": "Platform",
+            "type": "string"
+          },
+          "search_index": {
+            "title": "Search Index",
+            "type": "string"
+          },
+          "secondary_indexes": {
+            "items": {
+              "$ref": "#/components/schemas/SecondaryIndexAccess"
+            },
+            "title": "Secondary Indexes",
+            "type": "array"
+          },
+          "submission": {
+            "items": {
+              "$ref": "#/components/schemas/SubmissionPath"
+            },
+            "title": "Submission",
+            "type": "array"
+          }
+        },
+        "required": [
+          "platform",
+          "label",
+          "search_index",
+          "crawlers",
+          "access"
+        ],
+        "title": "PlatformAccess",
+        "type": "object"
+      },
+      "PlatformLandscape": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "mechanics": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerMechanics"
+            },
+            "title": "Mechanics",
+            "type": "array"
+          },
+          "platform": {
+            "title": "Platform",
+            "type": "string"
+          },
+          "shifts": {
+            "items": {
+              "$ref": "#/components/schemas/SourceShift"
+            },
+            "title": "Shifts",
+            "type": "array"
+          },
+          "source_mix": {
+            "items": {
+              "$ref": "#/components/schemas/SourceShare"
+            },
+            "title": "Source Mix",
+            "type": "array"
+          }
+        },
+        "required": [
+          "platform",
+          "label"
+        ],
+        "title": "PlatformLandscape",
+        "type": "object"
+      },
+      "ReadinessFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "documentation": {
+            "title": "Documentation",
+            "type": "string"
+          },
+          "impact": {
+            "title": "Impact",
+            "type": "string"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "category",
+          "severity",
+          "title",
+          "impact",
+          "action",
+          "detail",
+          "documentation"
+        ],
+        "title": "ReadinessFinding",
+        "type": "object"
+      },
+      "ResearchFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "title": "Claim",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "published": {
+            "title": "Published",
+            "type": "string"
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample"
+          },
+          "source_kind": {
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Topics",
+            "type": "array"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "claim",
+          "published",
+          "url",
+          "source_kind",
+          "topics"
+        ],
+        "title": "ResearchFinding",
+        "type": "object"
+      },
+      "RobotsFile": {
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "enum": [
+              "parsed",
+              "absent",
+              "unreachable",
+              "blocked"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "status_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Code"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "state"
+        ],
+        "title": "RobotsFile",
+        "type": "object"
+      },
+      "SecondaryIndexAccess": {
+        "additionalProperties": false,
+        "description": "An index the platform's operator says it also draws on. Its crawlers\nand submission paths help, but never decide the platform's own access.",
+        "properties": {
+          "access": {
+            "enum": [
+              "allowed",
+              "restricted",
+              "blocked",
+              "unknown"
+            ],
+            "title": "Access",
+            "type": "string"
+          },
+          "crawlers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Crawlers",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "search_index": {
+            "title": "Search Index",
+            "type": "string"
+          },
+          "submission": {
+            "items": {
+              "$ref": "#/components/schemas/SubmissionPath"
+            },
+            "title": "Submission",
+            "type": "array"
+          }
+        },
+        "required": [
+          "search_index",
+          "crawlers",
+          "access"
+        ],
+        "title": "SecondaryIndexAccess",
+        "type": "object"
+      },
+      "SourceConcentration": {
+        "additionalProperties": false,
+        "description": "Format mix among outside links, excluding owned, competitor and untyped links.\n\nCounts and shares describe this format-bearing subset, not all visible citations.",
+        "properties": {
+          "classified_sources": {
+            "title": "Classified Sources",
+            "type": "integer"
+          },
+          "dominant_share_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Share Percent"
+          },
+          "dominant_source_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Source Type"
+          },
+          "placement_dominant": {
+            "default": false,
+            "title": "Placement Dominant",
+            "type": "boolean"
+          },
+          "placement_share_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Placement Share Percent"
+          }
+        },
+        "required": [
+          "classified_sources"
+        ],
+        "title": "SourceConcentration",
+        "type": "object"
+      },
+      "SourceShare": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "share_percent": {
+            "title": "Share Percent",
+            "type": "number"
+          }
+        },
+        "required": [
+          "category",
+          "label",
+          "share_percent"
+        ],
+        "title": "SourceShare",
+        "type": "object"
+      },
+      "SourceShift": {
+        "additionalProperties": false,
+        "properties": {
+          "detected_on": {
+            "title": "Detected On",
+            "type": "string"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "prior_share_percent": {
+            "title": "Prior Share Percent",
+            "type": "number"
+          },
+          "recent_share_percent": {
+            "title": "Recent Share Percent",
+            "type": "number"
+          },
+          "source_domain": {
+            "title": "Source Domain",
+            "type": "string"
+          },
+          "still_in_effect": {
+            "title": "Still In Effect",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source_domain",
+          "direction",
+          "detected_on",
+          "prior_share_percent",
+          "recent_share_percent",
+          "still_in_effect"
+        ],
+        "title": "SourceShift",
+        "type": "object"
+      },
+      "StructuredEntity": {
+        "additionalProperties": false,
+        "properties": {
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "properties": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "title": "Properties",
+            "type": "object"
+          },
+          "types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Types",
+            "type": "array"
+          }
+        },
+        "required": [
+          "locator",
+          "types",
+          "properties"
+        ],
+        "title": "StructuredEntity",
+        "type": "object"
+      },
+      "SubmissionPath": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "SubmissionPath",
+        "type": "object"
+      },
+      "TrackingLink": {
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "when": {
+            "title": "When",
+            "type": "string"
+          }
+        },
+        "required": [
+          "when",
+          "url"
+        ],
+        "title": "TrackingLink",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "support@surfacedby.com",
+      "name": "SurfacedBy",
+      "url": "https://surfacedby.com/contact"
+    },
+    "description": "The free SurfacedBy AI visibility checks as plain HTTP routes. No account or API key. Each route reads public pages or SurfacedBy's published AI Search Index; none queries an AI model. Every result says how many requests remain today, overall and for each site.",
+    "termsOfService": "https://surfacedby.com/terms",
+    "title": "SurfacedBy AI Visibility & GEO Audit API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/public/audit/ai-crawler-access": {
+      "get": {
+        "description": "Check which AI crawlers a site allows, limits or blocks in robots.txt, what that means for each AI platform and the search index it uses, where to submit pages, whether a security check blocks an ordinary visit, homepage noindex, llms.txt and Content-Signal, with fixes ready to copy. Reads the site's public files and makes one ordinary page request, so firewall rules aimed at crawlers' own IP addresses do not show up here.",
+        "operationId": "surfacedby_check_ai_crawler_access",
+        "parameters": [
+          {
+            "description": "A domain or any URL on the site.",
+            "in": "query",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "description": "A domain or any URL on the site.",
+              "maxLength": 2048,
+              "minLength": 1,
+              "title": "Domain",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlerAccessResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Check AI crawler access"
+      }
+    },
+    "/api/v1/public/audit/ai-source-landscape": {
+      "get": {
+        "description": "For each AI platform, the mix of source types it cites, recent changes in which sources it cites, and how its answers cite, from SurfacedBy's published AI Search Index, with the data date, the public page and related research with links. Figures are pooled across many brands: they describe each platform, not any one business.",
+        "operationId": "surfacedby_get_ai_source_landscape",
+        "parameters": [
+          {
+            "description": "Limit the result to one AI platform.",
+            "in": "query",
+            "name": "platform",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "chatgpt",
+                    "perplexity",
+                    "gemini",
+                    "claude",
+                    "ai_mode",
+                    "grok",
+                    "deepseek"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Limit the result to one AI platform.",
+              "title": "Platform"
+            }
+          },
+          {
+            "description": "Select research findings on one topic.",
+            "in": "query",
+            "name": "topic",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "crawlers",
+                    "robots",
+                    "firewall",
+                    "cloudflare",
+                    "retrieval",
+                    "training",
+                    "indexes",
+                    "competitors",
+                    "sources",
+                    "reddit",
+                    "youtube",
+                    "schema",
+                    "llms_txt",
+                    "variance",
+                    "measurement",
+                    "chatgpt",
+                    "perplexity",
+                    "gemini",
+                    "claude",
+                    "ai_mode",
+                    "grok"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Select research findings on one topic.",
+              "title": "Topic"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandscapeResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "See where AI platforms get their answers"
+      }
+    },
+    "/api/v1/public/audit/answer-check": {
+      "post": {
+        "description": "Check an AI answer the user pastes in: which businesses it names and which sources it links. Sorts the linked sources by type and follows Google and Gemini redirect links where supported, within the request limit. The result describes this one answer only, not whether it is accurate or how visible a business is in general, and copying an answer can drop its links. Factual verification requires separate source evidence; this tool analyzes the supplied answer. Runs no AI queries and cannot tell why a model included or left out a business.",
+        "operationId": "surfacedby_analyze_answer_evidence",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Check whether an AI answer cites or names you"
+      }
+    },
+    "/api/v1/public/audit/page-evidence": {
+      "get": {
+        "description": "Read up to five public pages, without running JavaScript, and return their sections, tables, links and structured data, each with its source, to check buyer information, compare offers and confirm claims. Also lists technical notes, structured data that repeats across pages, and how many requests remain. Technical notes are observations, not automatically problems for the business. Pages that could only be read in part, or not at all, are marked. Runs no AI queries and does not check AI visibility.",
+        "operationId": "surfacedby_inspect_page_evidence",
+        "parameters": [
+          {
+            "description": "1 to 5 public HTTP(S) URLs. Bare domains are accepted.",
+            "in": "query",
+            "name": "urls",
+            "required": true,
+            "schema": {
+              "description": "1 to 5 public HTTP(S) URLs. Bare domains are accepted.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "title": "Urls",
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Inspect website facts and buyer information"
+      }
+    },
+    "/api/v1/public/audit/plan": {
+      "get": {
+        "description": "The step-by-step checklist for an AI visibility audit of a business website: each step, the tools to use, what a good result looks like, the rules to follow, the SurfacedBy research that applies to the goal, and how many requests remain. Makes no request to the website.",
+        "operationId": "surfacedby_plan_ai_visibility_audit",
+        "parameters": [
+          {
+            "description": "The business website. Bare domains are accepted.",
+            "in": "query",
+            "name": "business_url",
+            "required": true,
+            "schema": {
+              "description": "The business website. Bare domains are accepted.",
+              "maxLength": 2048,
+              "minLength": 1,
+              "title": "Business Url",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The audit goal; a full audit when omitted.",
+            "in": "query",
+            "name": "goal",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "full_audit",
+                    "compare_competitors",
+                    "check_answers",
+                    "fix_crawler_access"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The audit goal; a full audit when omitted.",
+              "title": "Goal"
+            }
+          },
+          {
+            "description": "Country, region or city the business serves.",
+            "in": "query",
+            "name": "market",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country, region or city the business serves.",
+              "title": "Market"
+            }
+          },
+          {
+            "description": "Language of the business and its buyers.",
+            "in": "query",
+            "name": "language",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 20,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the business and its buyers.",
+              "title": "Language"
+            }
+          },
+          {
+            "description": "Up to 5 competitors the user already knows.",
+            "in": "query",
+            "name": "competitors",
+            "required": false,
+            "schema": {
+              "description": "Up to 5 competitors the user already knows.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 5,
+              "title": "Competitors",
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Plan an AI visibility audit"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.surfacedby.com"
+    }
+  ]
+}
