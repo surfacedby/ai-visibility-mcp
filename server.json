@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.surfacedby/ai-visibility",
   "title": "SurfacedBy AI Visibility & GEO Audit",
-  "description": "Free AI visibility and GEO audits: page evidence, crawler checks and supplied-answer analysis.",
+  "description": "Free AI visibility and GEO audit: see what AI reads on your site and whether its answers cite you.",
   "version": "1.0.1",
   "websiteUrl": "https://surfacedby.com/tools/chatgpt-ai-visibility",
   "repository": {
