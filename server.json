@@ -3,8 +3,8 @@
   "name": "com.surfacedby/ai-visibility",
   "title": "SurfacedBy AI Visibility & GEO Audit",
   "description": "Free AI visibility and GEO audit: see what AI reads on your site and whether its answers cite you.",
-  "version": "1.0.1",
-  "websiteUrl": "https://surfacedby.com/tools/chatgpt-ai-visibility",
+  "version": "1.0.2",
+  "websiteUrl": "https://surfacedby.com/tools/free-ai-visibility-mcp",
   "repository": {
     "url": "https://github.com/surfacedby/ai-visibility-mcp",
     "source": "github"

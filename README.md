@@ -16,7 +16,7 @@ Your assistant develops recommendations from SurfacedBy's page evidence and publ
 https://api.surfacedby.com/api/v1/mcp/public/
 ```
 
-Transport: Streamable HTTP. Authentication: none. The same tools are also available as [plain HTTP routes](#plain-http).
+Transport: Streamable HTTP. Authentication: none. The same tools are also available as [plain HTTP routes](#plain-http). Setup for every client: [https://surfacedby.com/tools/free-ai-visibility-mcp](https://surfacedby.com/tools/free-ai-visibility-mcp).
 
 ## Install
 
@@ -82,7 +82,7 @@ Any client that supports remote Streamable HTTP servers can connect with the URL
 
 ### ChatGPT
 
-A ChatGPT app built on this server is in review. Status and details: [https://surfacedby.com/tools/chatgpt-ai-visibility](https://surfacedby.com/tools/chatgpt-ai-visibility).
+A ChatGPT app built on this server is in review for the ChatGPT app directory. Status: [https://surfacedby.com/tools/free-ai-visibility-mcp/chatgpt](https://surfacedby.com/tools/free-ai-visibility-mcp/chatgpt).
 
 ## Try it
 
@@ -210,7 +210,7 @@ Pages that need JavaScript, a login or a bot challenge to load are reported as u
 
 - Up to 5 URLs per inspection call. Request use depends on the pages, redirects and crawler checks needed; cached page snapshots reduce repeat fetching.
 - The server is shared and free, with daily and monthly request budgets and a daily cap per destination website. When a budget is used up, the tools return a clear error until it resets. The plain HTTP routes also limit how often one address can call them.
-- Fetches use the user agent `SurfacedByEvidence/1.0 (+https://surfacedby.com/tools/chatgpt-ai-visibility)`, respect robots.txt rules for it, and follow only validated public redirects.
+- Fetches use the user agent `Mozilla/5.0 (compatible; SurfacedBy/1.0; +https://surfacedby.com/bot)`, obey robots.txt rules for `User-agent: SurfacedBy`, and follow only validated public redirects.
 
 ## Privacy
 

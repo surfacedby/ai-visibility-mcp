@@ -136,4 +136,4 @@ Done when: The deliverable meets every point of the quality bar.
 
 ## Optional tracking
 
-Only when the user wants repeated measurements, other AI platforms or ongoing tracking. Link: https://surfacedby.com/tools/chatgpt-ai-visibility?utm_source=surfacedby_plugin&utm_medium=plugin&utm_campaign=ai_visibility
+Only when the user wants repeated measurements, other AI platforms or ongoing tracking. Link: https://surfacedby.com/tools/free-ai-visibility-mcp?utm_source=surfacedby_plugin&utm_medium=plugin&utm_campaign=ai_visibility

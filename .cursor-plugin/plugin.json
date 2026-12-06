@@ -1,12 +1,12 @@
 {
   "name": "surfacedby-ai-visibility",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check how AI assistants can read and describe a business. Inspect the facts on public pages, see which AI crawlers a site lets in, check whether an AI answer names or links the business, and see which sources each AI platform cites. Free, with no account or API key.",
   "author": {
     "name": "SurfacedBy",
     "email": "support@surfacedby.com"
   },
-  "homepage": "https://surfacedby.com/tools/chatgpt-ai-visibility",
+  "homepage": "https://surfacedby.com/tools/free-ai-visibility-mcp",
   "repository": "https://github.com/surfacedby/ai-visibility-mcp",
   "license": "MIT",
   "keywords": [
