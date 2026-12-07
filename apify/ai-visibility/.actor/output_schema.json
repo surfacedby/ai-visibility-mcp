@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AI visibility results",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Answers",
+      "description": "One row per prompt and AI platform: whether the answer cites or names the brand, its position, the sources cited and the answer text.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "report": {
+      "type": "string",
+      "title": "Full report",
+      "description": "The whole check: Visibility Score, Brand Coverage, results for each platform and, for a full audit, competitors, cited sources, AI crawler access and what to fix.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

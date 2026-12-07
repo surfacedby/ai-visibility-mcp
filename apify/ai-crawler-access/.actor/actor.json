@@ -5,6 +5,7 @@
   "description": "Free check of which AI crawlers a website lets in, such as GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot, and what to change so AI search can read and cite it. It also checks whether an AI answer you paste names or links a business, and which sources it cites.",
   "version": "0.1",
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "storages": {
     "dataset": "./dataset_schema.json"
   }
