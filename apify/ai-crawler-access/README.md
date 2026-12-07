@@ -45,4 +45,4 @@ These checks are also free as an MCP server for Claude, ChatGPT and other AI ass
 
 ## Support
 
-Email support@surfacedby.com or open an issue on [GitHub](https://github.com/surfacedby/ai-visibility-mcp). Privacy: https://surfacedby.com/privacy. Terms: https://surfacedby.com/terms.
+Questions or a result that looks wrong? Open an issue on [GitHub](https://github.com/surfacedby/ai-visibility-mcp). Privacy: https://surfacedby.com/privacy. Terms: https://surfacedby.com/terms.

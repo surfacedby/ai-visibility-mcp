@@ -72,6 +72,16 @@ def test_a_blocked_citation_crawler_is_called_out():
     assert output.messages == ["2 crawlers that matter for AI answers can't fully read the site."]
 
 
+def test_one_blocked_citation_crawler_reads_in_the_singular():
+    result = fixture("crawler_access.json")
+    for crawler in result["crawlers"]:
+        if crawler["crawler"] == "OAI-SearchBot":
+            crawler["access"] = "blocked"
+    output = FakeOutput()
+    go(run({"mode": "crawler_access", "domain": "helpscout.com"}, client(lambda r: httpx.Response(200, json=result)), output))
+    assert output.messages == ["1 crawler that matters for AI answers can't fully read the site."]
+
+
 def test_an_answer_check_sends_only_the_fields_the_route_takes():
     seen = []
 

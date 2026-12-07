@@ -177,7 +177,7 @@ async def run(request: dict, client: PublicClient, output: Output, *, now: Calla
         result = await client.crawler_access(request["domain"])
         rows = crawler_rows(result)
         blocked = sum(1 for r in rows if r["affects_citations"] and r["access"] in ("blocked", "restricted"))
-        summary = (f"{blocked} crawler{'s' if blocked != 1 else ''} that matter for AI answers can't fully read the site."
+        summary = (f"{blocked} crawler{' that matters' if blocked == 1 else 's that matter'} for AI answers can't fully read the site."
                    if blocked else "Every crawler that matters for AI answers is allowed.")
     else:
         result = await client.answer_check(request)

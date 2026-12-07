@@ -77,4 +77,4 @@ AI answers change from one conversation to the next, and by country and account.
 
 ## Support
 
-Questions or a result that looks wrong? Email support@surfacedby.com or open an issue on [GitHub](https://github.com/surfacedby/ai-visibility-mcp). Privacy: https://surfacedby.com/privacy. Terms: https://surfacedby.com/terms.
+Questions or a result that looks wrong? Open an issue on [GitHub](https://github.com/surfacedby/ai-visibility-mcp). Privacy: https://surfacedby.com/privacy. Terms: https://surfacedby.com/terms.
