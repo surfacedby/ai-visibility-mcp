@@ -1,0 +1,328 @@
+{
+ "data": {
+  "id": "00000000-0000-4000-8000-000000000001",
+  "domain_id": "00000000-0000-4000-8000-000000000002",
+  "measurement_scope": "full_benchmark",
+  "measurement_label": "Full Check",
+  "status": "completed",
+  "answers_total": 3,
+  "answers_completed": 3,
+  "answers_failed": 0,
+  "citation_count": 1,
+  "brand_coverage_pct": 33.33,
+  "visibility_score": 38,
+  "market_position": 1,
+  "market_basis": {
+   "check_id": "00000000-0000-4000-8000-000000000001",
+   "publication_revision": "00000000-0000-4000-8000-000000000003",
+   "state": "ready"
+  },
+  "started_at": "2026-12-06T17:45:09.075156+00:00",
+  "completed_at": "2026-12-06T17:46:54.662726+00:00",
+  "duration_seconds": 105,
+  "error_message": null,
+  "selected_platforms": [
+   "chatgpt",
+   "perplexity",
+   "gemini"
+  ],
+  "customer_keywords": [
+   "best help desk software for a small support team"
+  ],
+  "created_at": "2026-12-06T17:44:55.426245+00:00",
+  "report": {
+   "scan_id": "00000000-0000-4000-8000-000000000001",
+   "domain_id": "00000000-0000-4000-8000-000000000002",
+   "domain": "helpscout.com",
+   "measurement_scope": "full_benchmark",
+   "measurement_label": "Full Check",
+   "completed_at": "2026-12-06T17:46:54.662726+00:00",
+   "headline": {
+    "visibility_score": 38,
+    "brand_coverage_pct": 33.3,
+    "ai_mentions": 1,
+    "market_position": 1,
+    "market_basis": {
+     "check_id": "00000000-0000-4000-8000-000000000001",
+     "publication_revision": "00000000-0000-4000-8000-000000000003",
+     "state": "ready"
+    },
+    "prompts": 1,
+    "answers": 3,
+    "answers_failed": 0,
+    "share_of_voice_pct": 100.0
+   },
+   "platforms": [
+    {
+     "platform": "chatgpt",
+     "name": "ChatGPT",
+     "status": "complete",
+     "prompts_tested": 1,
+     "answers": 1,
+     "answers_failed": 0,
+     "cited": 1,
+     "named": 0,
+     "brand_coverage_pct": 100.0,
+     "avg_position": 2.0
+    },
+    {
+     "platform": "perplexity",
+     "name": "Perplexity",
+     "status": "complete",
+     "prompts_tested": 1,
+     "answers": 1,
+     "answers_failed": 0,
+     "cited": 0,
+     "named": 0,
+     "brand_coverage_pct": 0.0,
+     "avg_position": null
+    },
+    {
+     "platform": "gemini",
+     "name": "Gemini",
+     "status": "complete",
+     "prompts_tested": 1,
+     "answers": 1,
+     "answers_failed": 0,
+     "cited": 0,
+     "named": 0,
+     "brand_coverage_pct": 0.0,
+     "avg_position": null
+    }
+   ],
+   "sources": [
+    {
+     "domain": "intercom.com",
+     "source_category": "company",
+     "mention_count": 3,
+     "cited_with_you": true,
+     "cited_with_you_count": 1
+    },
+    {
+     "domain": "freshworks.com",
+     "source_category": "company",
+     "mention_count": 2,
+     "cited_with_you": true,
+     "cited_with_you_count": 1
+    },
+    {
+     "domain": "alloysoftware.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "asana.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "capterra.com",
+     "source_category": "ugc",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "convot.io",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "crisp.chat",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "getmacha.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "gleap.ai",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "itserva.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": true,
+     "cited_with_you_count": 1
+    },
+    {
+     "domain": "learn.g2.com",
+     "source_category": "ugc",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "reddit.com",
+     "source_category": "ugc",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "salesforce.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "softwarematch.io",
+     "source_category": "other",
+     "mention_count": 1,
+     "cited_with_you": true,
+     "cited_with_you_count": 1
+    },
+    {
+     "domain": "techyorker.com",
+     "source_category": "ugc",
+     "mention_count": 1,
+     "cited_with_you": true,
+     "cited_with_you_count": 1
+    },
+    {
+     "domain": "thedigitalprojectmanager.com",
+     "source_category": "editorial",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "tidio.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "xurrent.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": false,
+     "cited_with_you_count": 0
+    },
+    {
+     "domain": "zendesk.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": true,
+     "cited_with_you_count": 1
+    },
+    {
+     "domain": "zoho.com",
+     "source_category": "company",
+     "mention_count": 1,
+     "cited_with_you": true,
+     "cited_with_you_count": 1
+    }
+   ],
+   "prompts": [
+    {
+     "prompt": "best help desk software for a small support team",
+     "presence": {
+      "chatgpt": "cited",
+      "perplexity": "missing",
+      "gemini": "missing"
+     }
+    }
+   ],
+   "score_parts": [
+    {
+     "key": "brand_coverage",
+     "name": "Brand Coverage",
+     "detail": "Mentioned in 1 of the latest 3 AI answers",
+     "points": 13.3,
+     "weight": 40
+    },
+    {
+     "key": "position",
+     "name": "Average position",
+     "detail": null,
+     "points": 4.4,
+     "weight": 30
+    },
+    {
+     "key": "prompt_diversity",
+     "name": "Prompt variety",
+     "detail": "You show up on 1 of 1 prompts",
+     "points": 15.0,
+     "weight": 15
+    },
+    {
+     "key": "platform_diversity",
+     "name": "Platform reach",
+     "detail": "Mentioned on 1 of 3 AI platforms",
+     "points": 5.0,
+     "weight": 15
+    }
+   ],
+   "competitors": [],
+   "crawler_access": {
+    "checked_at": "2026-12-06T17:45:24.16204+00:00",
+    "robots_txt": "parsed",
+    "crawlers": {
+     "gptbot": "allowed",
+     "oai-searchbot": "allowed",
+     "chatgpt-user": "allowed",
+     "claudebot": "allowed",
+     "claude-searchbot": "allowed",
+     "claude-user": "allowed",
+     "perplexitybot": "allowed",
+     "perplexity-user": "allowed",
+     "google-extended": "allowed",
+     "googlebot": "allowed",
+     "bingbot": "allowed",
+     "ccbot": "allowed",
+     "meta-externalagent": "allowed",
+     "meta-externalfetcher": "allowed",
+     "meta-webindexer": "allowed",
+     "google-agent": "allowed",
+     "applebot-extended": "allowed",
+     "amazonbot": "allowed",
+     "duckassistbot": "allowed",
+     "youbot": "allowed",
+     "applebot": "allowed",
+     "mistralai-user": "allowed",
+     "mistralai-index": "allowed",
+     "mistralai-training": "allowed",
+     "amzn-searchbot": "allowed",
+     "amzn-user": "allowed",
+     "kimibot": "allowed",
+     "kimi-searchbot": "allowed",
+     "kimi-user": "allowed",
+     "linerbot": "allowed",
+     "proratainc": "allowed",
+     "yandexadditional": "allowed"
+    }
+   },
+   "opportunities": [],
+   "site_findings": [],
+   "analysis": {
+    "scan_id": "00000000-0000-4000-8000-000000000001",
+    "measurement_status": "completed",
+    "analysis_status": "available",
+    "recommendations_status": "settled",
+    "evidence_as_of": "2026-12-06T17:46:54.662726+00:00"
+   }
+  }
+ },
+ "meta": {
+  "request_id": "req_000000000000000000000003"
+ }
+}

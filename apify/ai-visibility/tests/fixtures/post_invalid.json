@@ -1,0 +1,7 @@
+{
+ "type": "https://docs.surfacedby.com/v1/api/errors#validation_error",
+ "title": "Name the domain",
+ "status": 422,
+ "detail": "Pass either {\"domain\": \"example.com\"} or the \"domain_id\" of a domain you added, not both.",
+ "request_id": "req_000000000000000000000007"
+}

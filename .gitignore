@@ -6,3 +6,7 @@
 .private/
 mcp-publisher*
 .mcp_publisher_token
+# Apify Actor local runs and test caches
+__pycache__/
+.pytest_cache/
+apify/*/storage/

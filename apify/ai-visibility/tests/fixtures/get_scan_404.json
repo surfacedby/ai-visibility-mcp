@@ -1,0 +1,7 @@
+{
+ "type": "https://docs.surfacedby.com/v1/api/errors#not_found",
+ "title": "Check not found",
+ "status": 404,
+ "detail": "No check with that id is accessible to your Console account.",
+ "request_id": "req_000000000000000000000002"
+}

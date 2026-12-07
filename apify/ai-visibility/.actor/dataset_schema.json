@@ -1,0 +1,115 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "string"
+      },
+      "prompt": {
+        "type": "string"
+      },
+      "platform": {
+        "type": "string"
+      },
+      "presence": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "cited_sources": {
+        "type": "array"
+      },
+      "answer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checked_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "check_id": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Brand presence",
+      "transformation": {
+        "fields": [
+          "prompt",
+          "platform",
+          "presence",
+          "position",
+          "cited_sources",
+          "checked_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "prompt": {
+            "label": "Prompt"
+          },
+          "platform": {
+            "label": "AI platform"
+          },
+          "presence": {
+            "label": "Your brand"
+          },
+          "position": {
+            "label": "Position",
+            "format": "number"
+          },
+          "cited_sources": {
+            "label": "Sources cited"
+          },
+          "checked_at": {
+            "label": "Checked",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "answers": {
+      "title": "Full answers",
+      "transformation": {
+        "fields": [
+          "prompt",
+          "platform",
+          "presence",
+          "answer"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "prompt": {
+            "label": "Prompt"
+          },
+          "platform": {
+            "label": "AI platform"
+          },
+          "presence": {
+            "label": "Your brand"
+          },
+          "answer": {
+            "label": "Answer"
+          }
+        }
+      }
+    }
+  }
+}

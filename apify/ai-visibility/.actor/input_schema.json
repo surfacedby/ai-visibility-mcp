@@ -1,0 +1,69 @@
+{
+  "title": "AI visibility check",
+  "description": "Pick a website and either ask your own prompts or run a full audit. You pay only for checks that finish.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to check",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "prompt_check",
+        "audit"
+      ],
+      "enumTitles": [
+        "Your prompts ($0.15 each)",
+        "Full website audit ($1.50)"
+      ],
+      "default": "prompt_check",
+      "prefill": "prompt_check",
+      "description": "Your prompts: ask ChatGPT, Perplexity and Gemini the questions you choose. Full website audit: we write 10 buyer prompts for the site and report competitors, cited sources, AI crawler access and what to fix."
+    },
+    "domain": {
+      "title": "Website",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "helpscout.com",
+      "maxLength": 2048,
+      "description": "The website to check: a domain such as yourbrand.com or any page URL on the site."
+    },
+    "prompts": {
+      "title": "Prompts",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "best help desk software for a small support team"
+      ],
+      "maxItems": 50,
+      "description": "Questions a buyer might ask an AI assistant, asked exactly as written. Up to 50 per run, 300 characters each. Needed for Your prompts; ignored for a full audit."
+    },
+    "platforms": {
+      "title": "AI platforms",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "chatgpt",
+          "perplexity",
+          "gemini"
+        ],
+        "enumTitles": [
+          "ChatGPT",
+          "Perplexity",
+          "Gemini"
+        ]
+      },
+      "default": [
+        "chatgpt",
+        "perplexity",
+        "gemini"
+      ],
+      "description": "Which AI platforms to ask. All three by default."
+    }
+  },
+  "required": [
+    "domain"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-visibility-brand-mentions",
+  "title": "AI Visibility Checker: ChatGPT, Perplexity, Gemini",
+  "description": "Check if ChatGPT, Perplexity and Gemini mention or cite your brand. Ask your own prompts live and get, for every answer, whether your site is cited or named, its position and the sources the AI cites. Or run a full AI visibility audit of a website with competitors and fixes.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

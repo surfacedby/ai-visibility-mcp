@@ -1,0 +1,461 @@
+{
+ "evidence_kind": "public_crawler_access_check",
+ "domain": "helpscout.com",
+ "observed_at": "2026-12-07T04:28:16.589501+00:00",
+ "robots_txt": {
+  "url": "https://helpscout.com/robots.txt",
+  "state": "parsed",
+  "status_code": 200
+ },
+ "crawlers": [
+  {
+   "crawler": "GPTBot",
+   "company": "OpenAI",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "OAI-SearchBot",
+   "company": "OpenAI",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "ChatGPT-User",
+   "company": "OpenAI",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "ClaudeBot",
+   "company": "Anthropic",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Claude-SearchBot",
+   "company": "Anthropic",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Claude-User",
+   "company": "Anthropic",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "PerplexityBot",
+   "company": "Perplexity",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Perplexity-User",
+   "company": "Perplexity",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Google-Extended",
+   "company": "Google",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Googlebot",
+   "company": "Google",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Bingbot",
+   "company": "Microsoft",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "CCBot",
+   "company": "Common Crawl",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Meta-ExternalAgent",
+   "company": "Meta",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Meta-ExternalFetcher",
+   "company": "Meta",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "meta-webindexer",
+   "company": "Meta",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Google-Agent",
+   "company": "Google",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Applebot-Extended",
+   "company": "Apple",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Amazonbot",
+   "company": "Amazon",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "DuckAssistBot",
+   "company": "DuckDuckGo",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "YouBot",
+   "company": "You.com",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Applebot",
+   "company": "Apple",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "MistralAI-User",
+   "company": "Mistral AI",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "MistralAI-Index",
+   "company": "Mistral AI",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "MistralAI-Training",
+   "company": "Mistral AI",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Amzn-SearchBot",
+   "company": "Amazon",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Amzn-User",
+   "company": "Amazon",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "KimiBot",
+   "company": "Moonshot AI",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Kimi-SearchBot",
+   "company": "Moonshot AI",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "Kimi-User",
+   "company": "Moonshot AI",
+   "purpose": "retrieval",
+   "purpose_label": "Live citation",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "LinerBot",
+   "company": "Liner",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "ProRataInc",
+   "company": "ProRata",
+   "purpose": "search_indexing",
+   "purpose_label": "Search indexing",
+   "affects_citations": true,
+   "access": "allowed",
+   "rules": []
+  },
+  {
+   "crawler": "YandexAdditional",
+   "company": "Yandex",
+   "purpose": "training",
+   "purpose_label": "Training",
+   "affects_citations": false,
+   "access": "allowed",
+   "rules": []
+  }
+ ],
+ "platforms": [
+  {
+   "platform": "chatgpt",
+   "label": "ChatGPT",
+   "search_index": "its own index",
+   "crawlers": [
+    "OAI-SearchBot",
+    "ChatGPT-User"
+   ],
+   "access": "allowed",
+   "submission": [],
+   "note": "The platform builds its own index with its own search crawler; allow that crawler, because there is no submission console.",
+   "secondary_indexes": [
+    {
+     "search_index": "Bing",
+     "crawlers": [
+      "Bingbot"
+     ],
+     "access": "allowed",
+     "submission": [
+      {
+       "name": "Bing Webmaster Tools",
+       "url": "https://www.bing.com/webmasters"
+      },
+      {
+       "name": "IndexNow",
+       "url": "https://www.indexnow.org/"
+      }
+     ],
+     "note": "One IndexNow submission reaches every participating engine, Bing included."
+    }
+   ]
+  },
+  {
+   "platform": "perplexity",
+   "label": "Perplexity",
+   "search_index": "its own index",
+   "crawlers": [
+    "PerplexityBot",
+    "Perplexity-User"
+   ],
+   "access": "allowed",
+   "submission": [],
+   "note": "The platform builds its own index with its own search crawler; allow that crawler, because there is no submission console.",
+   "secondary_indexes": []
+  },
+  {
+   "platform": "gemini",
+   "label": "Gemini",
+   "search_index": "Google Search",
+   "crawlers": [
+    "Googlebot"
+   ],
+   "access": "allowed",
+   "submission": [
+    {
+     "name": "Google Search Console",
+     "url": "https://search.google.com/search-console/about"
+    }
+   ],
+   "note": "Google does not support IndexNow; submit sitemaps in Search Console.",
+   "secondary_indexes": []
+  },
+  {
+   "platform": "claude",
+   "label": "Claude",
+   "search_index": "Brave Search",
+   "crawlers": [
+    "Claude-SearchBot",
+    "Claude-User",
+    "Googlebot"
+   ],
+   "access": "allowed",
+   "submission": [],
+   "note": "Brave runs no add-site tool, and its crawler skips any page Googlebot is not allowed to crawl (https://search.brave.com/help/brave-search-crawler).",
+   "secondary_indexes": []
+  },
+  {
+   "platform": "ai_mode",
+   "label": "Google AI Mode",
+   "search_index": "Google Search",
+   "crawlers": [
+    "Googlebot"
+   ],
+   "access": "allowed",
+   "submission": [
+    {
+     "name": "Google Search Console",
+     "url": "https://search.google.com/search-console/about"
+    }
+   ],
+   "note": "Google does not support IndexNow; submit sitemaps in Search Console.",
+   "secondary_indexes": []
+  },
+  {
+   "platform": "grok",
+   "label": "Grok",
+   "search_index": "its own index",
+   "crawlers": [],
+   "access": "unknown",
+   "submission": [],
+   "note": "The platform builds its own index with its own search crawler; allow that crawler, because there is no submission console.",
+   "secondary_indexes": []
+  }
+ ],
+ "citation_crawlers_blocked": [],
+ "homepage": {
+  "url": "https://helpscout.com/",
+  "checked": true,
+  "status_code": 200,
+  "response": "answered",
+  "security_layer": null,
+  "header_noindex": false,
+  "meta_noindex": false,
+  "reason": null
+ },
+ "llms_txt": {
+  "url": "https://helpscout.com/llms.txt",
+  "state": "found",
+  "follows_proposal_shape": true
+ },
+ "content_signal": {
+  "state": "warning",
+  "values": {
+   "ai-train": "yes",
+   "search": "yes",
+   "ai-input": "yes"
+  },
+  "issues": [
+   "'ai-train' is set more than once. We read the last value; keep one so every crawler reads the same setting.",
+   "'search' is set more than once. We read the last value; keep one so every crawler reads the same setting.",
+   "'ai-input' is set more than once. We read the last value; keep one so every crawler reads the same setting."
+  ]
+ },
+ "fixes": {
+  "robots_txt": [],
+  "review_rules": [],
+  "firewall": [],
+  "indexing": []
+ },
+ "evidence_provider": "SurfacedBy",
+ "budget": {
+  "daily_remaining": 51992,
+  "monthly_remaining": 999884,
+  "per_site_daily_limit": 100,
+  "sites_remaining_today": {
+   "helpscout.com": 97
+  }
+ },
+ "next_steps": [
+  {
+   "step": "buyer_questions",
+   "action": "No citation-relevant crawler is blocked in robots.txt. Report that as the site's rules, not as crawlers reaching the site: this check cannot see firewall rules keyed to crawlers' addresses. For a full audit, continue with buyer questions; a crawler-only request can end with the observed rules.",
+   "tool": null
+  }
+ ],
+ "limitations": [
+  "robots.txt, response headers, meta tags, llms.txt and one ordinary request were read; no AI crawler was impersonated.",
+  "Firewall or CDN rules that apply only to a crawler's real IP addresses cannot be seen from here; confirm them in the site's security logs.",
+  "Training crawlers feed future models; blocking them does not remove a site from AI answers that cite live pages."
+ ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "AI crawler access and answer check",
+  "description": "Check which AI crawlers a website lets in, or check whether an AI answer names or links a business. Free.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to check",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "crawler_access",
+        "answer_check"
+      ],
+      "enumTitles": [
+        "AI crawler access for a website",
+        "An AI answer you paste"
+      ],
+      "default": "crawler_access",
+      "prefill": "crawler_access",
+      "description": "AI crawler access reads the site's robots.txt and home page. An AI answer checks text you paste for the business's name and links."
+    },
+    "domain": {
+      "title": "Website (crawler access)",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "helpscout.com",
+      "maxLength": 2048,
+      "description": "The website whose AI crawler access to check, such as yourbrand.com."
+    },
+    "answer": {
+      "title": "AI answer (answer check)",
+      "type": "string",
+      "editor": "textarea",
+      "maxLength": 64000,
+      "description": "The AI answer to check, pasted as text. Keep its links if it has any."
+    },
+    "business_url": {
+      "title": "Business website (answer check)",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 2048,
+      "description": "The business the answer should name or link, such as https://yourbrand.com/."
+    },
+    "brand_name": {
+      "title": "Brand name (answer check)",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 200,
+      "description": "Optional. The brand name to look for, if it differs from the website name."
+    },
+    "competitor_domains": {
+      "title": "Competitor websites (answer check)",
+      "type": "array",
+      "editor": "stringList",
+      "maxItems": 10,
+      "description": "Optional. Up to 10 competitor domains to tell apart from your own links."
+    },
+    "platform": {
+      "title": "Where the answer came from (answer check)",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "chatgpt",
+        "perplexity",
+        "gemini",
+        "claude",
+        "ai_mode",
+        "grok",
+        "deepseek"
+      ],
+      "enumTitles": [
+        "ChatGPT",
+        "Perplexity",
+        "Gemini",
+        "Claude",
+        "Google AI Mode",
+        "Grok",
+        "DeepSeek"
+      ],
+      "description": "Optional. The AI platform that wrote the answer."
+    }
+  },
+  "required": []
+}

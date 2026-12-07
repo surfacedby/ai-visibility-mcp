@@ -1,0 +1,322 @@
+{
+ "data": [
+  {
+   "id": "00000000-0000-4000-8000-000000000006",
+   "scan_id": "00000000-0000-4000-8000-000000000001",
+   "prompt": "best help desk software for a small support team",
+   "platform": "perplexity",
+   "observed_at": "2026-12-06T17:45:37.109814+00:00",
+   "captured_at": "2026-12-06T17:45:36.654054+00:00",
+   "cached": false,
+   "country": null,
+   "geo_confidence": "strong",
+   "status": "collected",
+   "answer_text": "For most small support teams, **Help Scout** is the best default: it offers a simple shared inbox, knowledge base, and a more personal email-first workflow without the complexity of enterprise tools.[1][2]\n\n| Best for | Recommended software | Why |\n|---|---|---|\n| Email-first customer support | **Help Scout** | Simple shared inbox and built-in knowledge base; free plan available for small teams.[1][2] |\n| Lowest budget | **Zoho Desk** | Low per-agent pricing and a free plan for small teams.[4][6] |\n| Traditional ticketing and automation | **Freshdesk** | Affordable ticketing with AI features and room to scale.[4][6] |\n| Chat-heavy support or e-commerce | **Tidio** | Combines live chat, tickets, social messaging, and AI in one inbox.[7] |\n| AI-first support | **Intercom** | Strong automation and broad channel coverage, though AI usage can add cost.[4] |\n| Support plus bug reports and feature requests | **Gleap** | Designed for software teams that want customer support and product feedback together.[1] |\n| Multichannel support | **LiveAgent** | Highly rated for handling multiple channels in one inbox.[8] |\n\n**Short recommendation:**\n\n- Choose **Help Scout** if most requests arrive by email and you want the easiest setup.\n- Choose **Freshdesk** if you need formal tickets, rules, SLAs, and automation.\n- Choose **Zoho Desk** if minimizing cost is the priority.\n- Choose **Tidio** if website chat and e-commerce conversations dominate.\n- Choose **Intercom** only if AI automation justifies its higher and potentially usage-based cost.\n\nFor a typical 2\u00e2\u20ac\u201c10-person support team, start by trialing **Help Scout and Freshdesk** side by side; they represent the clearest trade-off between simplicity and structured ticketing.[2][6]",
+   "presence": "missing",
+   "citation_position": null,
+   "citations": [
+    {
+     "url": "https://www.gleap.ai/blog/help-desk-software-for-small-business",
+     "title": "Best Help Desk Software for Small Business in 2026: 9 Options"
+    },
+    {
+     "url": "https://asana.com/resources/best-help-desk-software",
+     "title": "Best help desk software: 12 tools for support, compared (2026) [2026] \u00e2\u20ac\u00a2 Asana"
+    },
+    {
+     "url": "https://www.intercom.com/learning-center/best-help-desk-small-business",
+     "title": "Best Help Desk for Small Business in 2026"
+    },
+    {
+     "url": "https://www.freshworks.com/helpdesk/software/small-business/",
+     "title": "10 Best Help Desk Software for Small Businesses in 2026"
+    },
+    {
+     "url": "https://www.tidio.com/blog/help-desk-software-for-small-business/",
+     "title": "10 best help desk software for small business in 2026"
+    },
+    {
+     "url": "https://www.capterra.com/resources/best-help-desk-software-small-business/",
+     "title": "Best Help Desk Software for Small Business 2026"
+    }
+   ],
+   "retrieved_sources": [
+    {
+     "url": "https://www.outrightcrm.com/blog/best-help-desk-software-small-business/",
+     "title": "9 Best Help Desk Software for Small Business in 2026 (Tested & Compared)"
+    },
+    {
+     "url": "https://monday.com/blog/service/small-business-help-desk-software/",
+     "title": "Top 12 small business help desk software options in 2027"
+    },
+    {
+     "url": "https://missiveapp.com/blog/help-desk-software-small-business",
+     "title": "The 12 best help desk software for small business in 2026"
+    },
+    {
+     "url": "https://www.zendesk.co.uk/service/help-desk-software/service-desk-software/",
+     "title": "15 best service desk software of 2026 - Zendesk"
+    }
+   ],
+   "web_search_used": true,
+   "search_queries": [],
+   "sentiment": {
+    "measurement_state": "measured",
+    "label": "positive",
+    "score": 78.0,
+    "aspect_findings": [
+     {
+      "aspect": "other",
+      "polarity": "positive",
+      "quote": "a simple shared inbox, knowledge base, and a more personal email-first workflow without the complexity of enterprise tools",
+      "source_url": null
+     },
+     {
+      "aspect": "other",
+      "polarity": "positive",
+      "quote": "Choose **Help Scout** if most requests arrive by email and you want the easiest setup.",
+      "source_url": null
+     },
+     {
+      "aspect": "price",
+      "polarity": "positive",
+      "quote": "Simple shared inbox and built-in knowledge base; free plan available for small teams.",
+      "source_url": null
+     }
+    ],
+    "aspect_analysis_complete": true,
+    "has_negative_claim": false
+   }
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000007",
+   "scan_id": "00000000-0000-4000-8000-000000000001",
+   "prompt": "best help desk software for a small support team",
+   "platform": "gemini",
+   "observed_at": "2026-12-06T17:45:39.100974+00:00",
+   "captured_at": "2026-12-06T17:45:38.524633+00:00",
+   "cached": false,
+   "country": null,
+   "geo_confidence": "strong",
+   "status": "collected",
+   "answer_text": "When choosing help desk software for a **small support team**, the biggest priorities are usually **ease of setup, affordability, and a lack of required administrative bloat**. Small teams don't have dedicated IT administrators to configure overly complex systems.\n\nThe best help desk software options for small support teams are categorized below by their primary strengths:\n\n---\n\n### 1. Help Scout \u00e2\u20ac\u201d *Best for Human-Centric, Email-First Support*\nIf your support heavily revolves around email, but you want to move away from a messy shared Gmail/Outlook inbox, Help Scout is widely considered a favorite for small teams.\n* **Why it\u00e2\u20ac\u2122s great for small teams:** It looks and feels like a shared email inbox, making it exceptionally easy for agents to learn. However, it layers powerful features on top\u00e2\u20ac\u201dlike collision detection (so two agents don't reply to the same email), private notes, saved replies, and a built-in knowledge base (Docs).\n* **Pricing:** Offers a generous entry tier and a free/low-cost structure for tiny teams, with standard paid plans starting around $25/user/month.\n\n### 2. Freshdesk \u00e2\u20ac\u201d *Best All-Rounder for Traditional Ticketing & SLAs*\nFreshdesk strikes an ideal balance between deep features and small-business affordability. \n* **Why it\u00e2\u20ac\u2122s great for small teams:** It handles multi-channel support (email, chat, phone, and social media) brilliantly. Even on its lower-cost tiers, you get robust automation rules, canned responses, and Service Level Agreement (SLA) management to ensure tickets don't fall through the cracks. It also features lightweight AI tools (\"Freddy AI\") to help draft responses.\n* **Pricing:** Free tier for up to 10 agents (with basic features); paid plans (\"Growth\") start affordably at around $19/agent/month.\n\n### 3. Zoho Desk \u00e2\u20ac\u201d *Best Value on a Tight Budget*\nIf you want robust, enterprise-grade help desk features without the heavy price tag, Zoho Desk is hard to beat\u00e2\u20ac\u201despecially if you already use other Zoho products.\n* **Why it\u00e2\u20ac\u2122s great for small teams:** It offers context-aware multi-channel support, time-tracking, customer happiness ratings, and strong automation. It scales smoothly as your team grows without immediately breaking the bank.\n* **Pricing:** Offers a free tier for up to 3 agents, and paid plans start as low as $7\u00e2\u20ac\u201c$14/agent/month.\n\n### 4. Crisp or Intercom \u00e2\u20ac\u201d *Best for Live Chat & AI-First Support*\nIf your small team deals with a high volume of real-time website visitors, in-app users, or you want AI to autonomously deflect common questions, look toward chat-centric platforms.\n* **Crisp:** Excellent for small-to-mid-sized teams wanting a modern shared inbox that bundles live chat, a knowledge base, and basic automation at a flat, predictable price.\n* **Intercom:** The gold standard if you want cutting-edge AI assistance (via their Fin AI agent) to resolve a massive chunk of customer queries automatically, though it gets expensive as you scale.\n\n### 5. Jira Service Management \u00e2\u20ac\u201d *Best for Tech/IT-Focused Small Teams*\nIf your small team handles internal IT support or technical software bugs alongside customer requests, Jira Service Management is a natural fit.\n* **Why it\u00e2\u20ac\u2122s great for small teams:** It deeply integrates with developer tools like Jira and Confluence. \n* **Pricing:** Includes a robust free tier for up to 3 agents, making it a go-to for early-stage tech startups.\n\n---\n\n### How to Choose:\n* **Choose Help Scout** if you want something that feels like email, prioritizes personal customer relationships, and requires zero training.\n* **Choose Freshdesk** if you need structured ticketing, canned responses, and SLA tracking on a budget.\n* **Choose Zoho Desk** if you want the absolute most features for the lowest possible price point.\n* **Choose Crisp** if your support is heavily web/chat-based and you want flat-rate pricing rather than paying per agent.",
+   "presence": "missing",
+   "citation_position": null,
+   "citations": [
+    {
+     "url": "https://convot.io/blog/best-help-desk-software-small-teams/",
+     "title": "convot.io"
+    },
+    {
+     "url": "https://www.reddit.com/r/helpdesk/comments/1uilp5w/whats_the_best_help_desk_software_this_2026_for/",
+     "title": "reddit.com"
+    },
+    {
+     "url": "https://crisp.chat/en/blog/best-9-helpdesk-ticketing-system/",
+     "title": "crisp.chat"
+    },
+    {
+     "url": "https://www.salesforce.com/blog/small-business/help-desk-software-startups/",
+     "title": "salesforce.com"
+    },
+    {
+     "url": "https://www.alloysoftware.com/blog/best-help-desk-software/",
+     "title": "alloysoftware.com"
+    },
+    {
+     "url": "https://www.getmacha.com/blog/best-help-desk-for-small-business",
+     "title": "getmacha.com"
+    },
+    {
+     "url": "https://thedigitalprojectmanager.com/tools/helpdesk-software/",
+     "title": "thedigitalprojectmanager.com"
+    },
+    {
+     "url": "https://www.intercom.com/learning-center/best-help-desk-software",
+     "title": "intercom.com"
+    },
+    {
+     "url": "https://www.xurrent.com/blog/best-help-desk-solutions",
+     "title": "xurrent.com"
+    },
+    {
+     "url": "https://learn.g2.com/best-help-desk-software",
+     "title": "g2.com"
+    }
+   ],
+   "retrieved_sources": [],
+   "web_search_used": true,
+   "search_queries": [
+    "best help desk software small support team 2026",
+    "best help desk software for small business"
+   ],
+   "sentiment": {
+    "measurement_state": "measured",
+    "label": "positive",
+    "score": 74.0,
+    "aspect_findings": [
+     {
+      "aspect": "other",
+      "polarity": "positive",
+      "quote": "making it exceptionally easy for agents to learn",
+      "source_url": null
+     },
+     {
+      "aspect": "price",
+      "polarity": "positive",
+      "quote": "Offers a generous entry tier and a free/low-cost structure for tiny teams",
+      "source_url": null
+     }
+    ],
+    "aspect_analysis_complete": true,
+    "has_negative_claim": false
+   }
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000008",
+   "scan_id": "00000000-0000-4000-8000-000000000001",
+   "prompt": "best help desk software for a small support team",
+   "platform": "chatgpt",
+   "observed_at": "2026-12-06T17:45:52.140315+00:00",
+   "captured_at": "2026-12-06T17:45:51.981637+00:00",
+   "cached": false,
+   "country": null,
+   "geo_confidence": "strong",
+   "status": "collected",
+   "answer_text": "# Best help desk software for a small support team (2026)\n\nFor a small customer support team, I'd focus on five platforms: **Freshdesk, Help Scout, Zoho Desk, Zendesk, and Intercom**\\.\n\nMy initial recommendation is **Freshdesk for a traditional ticket-based support team** or **Help Scout for a team that primarily handles customer emails and wants something simple to manage**\\.\n\nThe biggest difference is how much complexity you need. A small team generally benefits more from easy ticket assignment, shared visibility, automation, and reporting than from an expensive enterprise platform.\n\n## Top 5 options\n\n![Die 10 besten Support-Ticket-Systeme 2024 - Freshdesk](https://images.openai.com/static-rsc-4/RN_BxPyqZ8XEesdSBmdbWSt-16jw7a3JlFdDMO2d_c4Lb3JbC0M572HZvx-Y8NJCPXGQKqRqF2fyMpE2ZjW5hY42eaybl0UUEh4TxqDwafbaoI47C6wQ4IOIEsg4lXvZ8ByIpZYBQNEviZ5QPkOL6hSlKP6eWzrk0WmAwYTWGZdHyCKJHN2Y6yTdq6U2V271?purpose=fullsize)\n\n**1\\. Freshdesk**\n\n(Best overall value)\n\nFrom \\$19/agent/month, annual billing\n\n- Email-to-ticket management\n- Automated ticket assignment and workflows\n- Collision detection and shared ownership\n- Customer portal and knowledge base\n\nBest for teams handling a steady volume of customer requests that need structure without excessive complexity.\n\n[Freshdesk website and plans](https://www.freshworks.com/freshdesk/)\n\n---\n\n![Create a New Conversation - Help Scout Support](https://images.openai.com/static-rsc-4/h8gLGa9awSyuXFPM9bI4RBbMrsH97yxyLC9zlS9hf0waVoEt9qHVKW-fGs1LTmGJDRY9wL2yI75CFS1stITaxK31y3SNnpMLUpuZuCq5VQMzRNhNVG-4j9SxviEOmVpaumgZNwQlyWhy5kziiXs3JAhIZg8r1oNlrQwF47ELikX48-vFpMDr0aRFnyi8SDz6?purpose=fullsize)\n\n**2\\. Help Scout**\n\n(Best for simplicity)\n\nFree for up to 5 users; Standard from \\$25/user/month annually\n\n- Clean shared inbox\n- Internal notes and conversation assignments\n- Knowledge base\n- Customer satisfaction reporting\n- Simple workflows\n\nBest for small teams that want support to feel like a collaborative email inbox rather than a complicated ticketing system.\n\n[Help Scout pricing](https://www.helpscout.com/pricing/)\n\n---\n\n![Identify priority tickets and auto-triage them for faster resolution](https://images.openai.com/static-rsc-4/gMBtg-ZLOsO1laPwYxn7hSugBBn2WampRA6Kc69e2xFAQRH6o0M6SGT4P6IBWmsTcO_Rt1dX7Synug7hBq5xzEY9Alw8hchB_feWEsp5_InF6meFgK5JBePADLFHX6DQXC3z5ikzr4_4mvMBQMMN5OuJGUL0e0jweI06dEaGobo986lp9l768jqhQM0xKrAf?purpose=fullsize)\n\n**3\\. Zoho Desk**\n\n(Best budget option)\n\nFree for 3 agents; paid plans from \\$7/user/month annually\n\n- Email, chat, phone and social support\n- Ticket prioritization\n- Automated workflows\n- Reporting and escalation rules\n\nBest for teams looking to keep software costs low while still getting traditional help desk functionality.\n\n[Zoho Desk pricing](https://www.zoho.com/desk/pricing.html)\n\n---\n\n![Zendesk vs. Zoho Desk (2026): Premium Depth vs. Best Value](https://images.openai.com/static-rsc-4/eYp_zbU-lYGSzk6vRWA1eFOnjLgiqHKbK0vDz7UXM99pYdpTQMQYq5VSHoKV6ygXD-_vADTXowBMZq1e8LfwqYbC7vmYRwJQsy8p8myOTae1wP1AtZ2CcORKES_3pMcLkv7fyoY3uWAadK1EXIkck05wwcA9ONhEFdBMivQryVH1iho2neAwfh2OUw3lmzCU?purpose=fullsize)\n\n**4\\. Zendesk**\n\nFrom \\$19/agent/month for email-focused Support Team; Suite from \\$55\n\n- Advanced ticket routing\n- SLA management\n- Extensive integrations\n- Advanced analytics and reporting\n- Multichannel support on Suite plans\n\nBest for teams expecting significant growth or needing more sophisticated support processes.\n\n[Zendesk pricing](https://www.zendesk.com/pricing/)\n\n---\n\n![21 best B2B lead generation tools](https://images.openai.com/static-rsc-4/lJIxScOhxRWOKwKbp1ZYEFy1fpzZeWDaviZwaN0bb9yuVB7X2DC6GxW0qk2VijhKrcT_vpBt-o6PXCxeFwO0VEBtxAQYBiTDhylGpfUWeGLsjY5yZ_PnTADcLJa5TIoifz2MLghz5cVYAzUz7f2ZR0Av77bKjHysXXatR2Wut4wGGNfopwg8X4aZH_wwj_HV?purpose=fullsize)\n\n**5\\. Intercom**\n\nEssential from \\$29/seat/month annually, plus usage-based AI charges\n\n- Live chat and in-app messaging\n- AI-powered customer support\n- Automated conversations\n- Shared support inbox\n- Customer engagement tools\n\nBest for SaaS companies or businesses where customers expect real-time chat and self-service.\n\n[Intercom pricing](https://www.intercom.com/pricing)\n\nPricing is indicative US list pricing checked against December 2026 comparisons. Annual billing, add-ons, AI usage and plan limitations can change the actual cost. [techyorker.com](https://techyorker.com/best-help-desk-software-for-small-teams-buyers-guide/?utm_source=chatgpt.com)[www.itserva.com](https://www.itserva.com/blog/usa-best-helpdesk-software/?utm_source=chatgpt.com)[www.freshworks.com](https://www.freshworks.com/helpdesk/software/small-business/?utm_source=chatgpt.com)[softwarematch.io](https://softwarematch.io/help-desk-cost-calculator/?utm_source=chatgpt.com)\n\n## Quick comparison\n\n| Platform | Main strength | Complexity |\n|--------|--------|--------|\n| Freshdesk | Ticket management | Low\u00e2\u20ac\u201cmedium |\n| Help Scout | Email collaboration | Low |\n| Zoho Desk | Affordability | Medium |\n| Zendesk | Advanced support operations | High |\n| Intercom | Chat and AI | Medium\u00e2\u20ac\u201chigh |\n\n\n## What features should a small team prioritize?\n\nRegardless of platform, I'd make sure it supports\\:\n\n1. **Shared inbox\\:** Everyone can see incoming requests.\n2. **Ticket assignment\\:** Each request has a clear owner.\n3. **Internal notes\\:** Agents can collaborate without customers seeing internal discussions.\n4. **Automation\\:** Automatically categorize, prioritize and route tickets.\n5. **SLA tracking\\:** Monitor response and resolution times.\n6. **Reporting\\:** Track ticket volume, backlog, first response time and resolution time.\n7. **Knowledge base\\:** Let customers find answers themselves.\n\n## My recommendation\n\nI'd shortlist these three\\:\n\n- **Freshdesk\\:** If you need a proper ticketing system with automation and reporting.\n- **Help Scout\\:** If you want something easy for a small team to adopt.\n- **Zoho Desk\\:** If keeping costs down is your biggest priority.\n\n## A few questions to narrow it down\n\nI can make a much more targeted recommendation if I know a little about your support operation.\n\n**1\\. How many people are on your support team?**\n\n**2\\. What types of support requests do you handle?**\n\n- Customer service\n- Technical support / troubleshooting\n- Internal IT help desk\n- B2B client support\n- A combination\n\n**3\\. Which channels do you need?**\n\n- Email\n- Live chat\n- Phone\n- Web forms\n- WhatsApp\n- All of the above\n\n**4\\. What's your approximate monthly budget?**\n\n- Under \\$100\n- \\$100\u00e2\u20ac\u201c\\$250\n- \\$250\u00e2\u20ac\u201c\\$500\n- \\$500+\n\nWith those answers, I can narrow this down to the **best three platforms and compare their actual features, costs, and limitations for your team.**",
+   "presence": "cited",
+   "citation_position": 2.0,
+   "citations": [
+    {
+     "url": "https://www.freshworks.com/freshdesk/",
+     "title": "Freshdesk website and plans"
+    },
+    {
+     "url": "https://www.helpscout.com/pricing/",
+     "title": "Help Scout pricing"
+    },
+    {
+     "url": "https://www.zoho.com/desk/pricing.html",
+     "title": "Zoho Desk pricing"
+    },
+    {
+     "url": "https://www.zendesk.com/pricing/",
+     "title": "Zendesk pricing"
+    },
+    {
+     "url": "https://www.intercom.com/pricing",
+     "title": "Intercom pricing"
+    },
+    {
+     "url": "https://techyorker.com/best-help-desk-software-for-small-teams-buyers-guide/",
+     "title": "Best Help Desk Software for Small Teams (2026)"
+    },
+    {
+     "url": "https://www.itserva.com/blog/usa-best-helpdesk-software/",
+     "title": "8 USA Best Helpdesk Software for 2026 (Ranked)"
+    },
+    {
+     "url": "https://www.freshworks.com/helpdesk/software/small-business/",
+     "title": "10 Best Help Desk Software for Small Businesses in 2026"
+    },
+    {
+     "url": "https://softwarematch.io/help-desk-cost-calculator/",
+     "title": "Help desk cost calculator"
+    }
+   ],
+   "retrieved_sources": [
+    {
+     "url": "https://softwarecronichle.com/best-help-desk-software-small-teams/",
+     "title": "8 Best Help Desk Software for Small Teams (2026) | Software Chronicle"
+    },
+    {
+     "url": "https://rankjury.com/compare/best-help-desk-software/",
+     "title": "Best Help Desk Software (2026): 5 Tools Compared | RankJury"
+    },
+    {
+     "url": "https://toolradar.com/guides/best-helpdesk-software",
+     "title": "Best Help Desk Software 2026: 9 Tools Compared | Toolradar"
+    },
+    {
+     "url": "https://getomnichannel.com/helpdesk-ticketing/best-helpdesk-ticketing-software/",
+     "title": "10 Best Help Desk Software 2026: Tested, Free & Cheap Picks"
+    },
+    {
+     "url": "https://mobilestalk.net/best-help-desk-software-for-small-teams-november/",
+     "title": "Best Help Desk Software for Small Teams: 5 Options Compared"
+    },
+    {
+     "url": "https://macmyths.com/best-help-desk-software-for-small-teams-guide/",
+     "title": "Best Help Desk Software for Small Teams: 2026 Comparison"
+    },
+    {
+     "url": "https://geekchamp.com/best-help-desk-software-for-small-teams-a-buyers-guide/",
+     "title": "Best Help Desk Software for Small Teams (November 2026 Guide)"
+    },
+    {
+     "url": "https://www.serplark.com/blog/best-live-support-software/",
+     "title": "Best Live Support Software in 2026: 13 Tools Compared | Serplark"
+    },
+    {
+     "url": "https://stackreporter.com/help-desk-software/best-help-desk-software-for-small-business",
+     "title": "Best Help Desk Software for Small Business (2026)"
+    },
+    {
+     "url": "https://growific.com/help-desk-software-pricing/",
+     "title": "Help Desk Software Pricing in 2026: Data From 34 Tools - Growific"
+    },
+    {
+     "url": "https://costbench.com/software/help-desk/",
+     "title": "Help Desk/Support Software Pricing 2026: 25 Tools Compared"
+    },
+    {
+     "url": "https://www.dragapp.com/blog/best-help-desk-software/",
+     "title": "Best Help Desk Software in 2026: 8 Tools and What 10 Agents Really Pay | Drag Blog"
+    },
+    {
+     "url": "https://www.liveagent.com/help-desk-pricing/",
+     "title": "Help desk software pricing: what 6 help desks cost your team"
+    },
+    {
+     "url": "https://velotouch.com/best-helpdesk-ticketing/",
+     "title": "Helpdesk Ticketing Tools: Best Picks of 2026 | VeloTouch"
+    },
+    {
+     "url": "https://softwarefriend.com/guides/free-help-desk-software-which-ones-are-really-free",
+     "title": "Free Help Desk Software: Which Ones Are Really Free in 2026? | SoftwareFriend"
+    }
+   ],
+   "web_search_used": true,
+   "search_queries": [
+    "best help desk software for small support teams 2026 pricing features Zendesk Freshdesk Help Scout Zoho Desk Intercom"
+   ],
+   "sentiment": {
+    "measurement_state": "measured",
+    "label": "positive",
+    "score": 72.0,
+    "aspect_findings": [
+     {
+      "aspect": "other",
+      "polarity": "positive",
+      "quote": "Best for small teams that want support to feel like a collaborative email inbox rather than a complicated ticketing system.",
+      "source_url": null
+     },
+     {
+      "aspect": "other",
+      "polarity": "positive",
+      "quote": "(Best for simplicity)",
+      "source_url": null
+     }
+    ],
+    "aspect_analysis_complete": true,
+    "has_negative_claim": false
+   }
+  }
+ ],
+ "meta": {
+  "request_id": "req_000000000000000000000005",
+  "page_size": 200,
+  "has_more": false,
+  "next_cursor": null
+ }
+}

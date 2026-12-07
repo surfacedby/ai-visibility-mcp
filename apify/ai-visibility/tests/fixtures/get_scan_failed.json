@@ -1,0 +1,36 @@
+{
+ "data": {
+  "id": "00000000-0000-4000-8000-000000000004",
+  "domain_id": "00000000-0000-4000-8000-000000000005",
+  "measurement_scope": "full_benchmark",
+  "measurement_label": "Full Check",
+  "status": "failed",
+  "answers_total": 0,
+  "answers_completed": 0,
+  "answers_failed": 0,
+  "citation_count": 0,
+  "brand_coverage_pct": null,
+  "visibility_score": null,
+  "market_position": null,
+  "market_basis": {
+   "check_id": null,
+   "publication_revision": null,
+   "state": "waiting"
+  },
+  "started_at": "2026-12-06T10:32:51.587029+00:00",
+  "completed_at": "2026-12-06T10:32:58.222378+00:00",
+  "duration_seconds": null,
+  "error_message": "canva.com blocked our crawler, so we could not read the site. Allowing the SurfacedBy crawler (surfacedby.com/bot) lets the next check read it.",
+  "selected_platforms": [
+   "chatgpt",
+   "perplexity",
+   "gemini"
+  ],
+  "customer_keywords": null,
+  "created_at": "2026-12-06T10:32:37.433256+00:00",
+  "report": null
+ },
+ "meta": {
+  "request_id": "req_000000000000000000000004"
+ }
+}

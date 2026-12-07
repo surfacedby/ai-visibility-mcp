@@ -1,0 +1,139 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "check": {
+        "type": "string"
+      },
+      "domain": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "crawler": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "company": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "purpose": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "access": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "affects_citations": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "presence": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "business_links": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "cited_sources": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "checked_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {
+    "crawlers": {
+      "title": "AI crawler access",
+      "transformation": {
+        "fields": [
+          "domain",
+          "crawler",
+          "company",
+          "purpose",
+          "access",
+          "affects_citations"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Website"
+          },
+          "crawler": {
+            "label": "Crawler"
+          },
+          "company": {
+            "label": "Company"
+          },
+          "purpose": {
+            "label": "What it is for"
+          },
+          "access": {
+            "label": "Access"
+          },
+          "affects_citations": {
+            "label": "Affects AI citations",
+            "format": "boolean"
+          }
+        }
+      }
+    },
+    "answer": {
+      "title": "Answer check",
+      "transformation": {
+        "fields": [
+          "presence",
+          "business_links",
+          "cited_sources",
+          "checked_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "presence": {
+            "label": "Business in the answer"
+          },
+          "business_links": {
+            "label": "Links to the business"
+          },
+          "cited_sources": {
+            "label": "Sources cited"
+          },
+          "checked_at": {
+            "label": "Checked",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

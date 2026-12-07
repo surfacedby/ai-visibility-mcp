@@ -1,0 +1,53 @@
+{
+ "evidence_kind": "supplied_answer_observation",
+ "presence": "cited",
+ "brand_name_ambiguous": false,
+ "matched_terms": [
+  "Help Scout"
+ ],
+ "visible_citations": [
+  {
+   "url": "https://www.helpscout.com/",
+   "label": "https://www.helpscout.com/"
+  }
+ ],
+ "business_citations": [
+  {
+   "url": "https://www.helpscout.com/",
+   "label": "https://www.helpscout.com/"
+  }
+ ],
+ "answer_sha256": "c3d672e7d5ccce9041313b2fe0495fbffb6feb970f159345c008a2cab37b4572",
+ "platform": "chatgpt",
+ "cited_sources": [
+  {
+   "url": "https://www.helpscout.com/",
+   "destination": "https://www.helpscout.com/",
+   "domain": "helpscout.com",
+   "source_type": "owned",
+   "source_type_label": "your own page",
+   "owner": "business",
+   "redirect": null
+  }
+ ],
+ "source_concentration": {
+  "classified_sources": 0,
+  "dominant_source_type": null,
+  "dominant_share_percent": null,
+  "placement_share_percent": null,
+  "placement_dominant": false
+ },
+ "next_steps": [
+  {
+   "step": "answer_check",
+   "action": "The supplied answer visibly links to the business. If factual accuracy is in scope, inspect the cited business pages to verify its claims. Further answers are optional and only needed if the user wants a comparison.",
+   "tool": "surfacedby_inspect_page_evidence"
+  }
+ ],
+ "limitations": [
+  "Only this supplied answer was analyzed; no independent queries were run.",
+  "A mention or link does not establish a recommendation or overall visibility.",
+  "Citation destinations were not fetched or verified.",
+  "Citation presence and source types do not establish why the model included or omitted the business."
+ ]
+}
